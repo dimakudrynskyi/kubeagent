@@ -1,0 +1,27 @@
+{
+  "t_start": "2026-10-06T10:13:32.476025+00:00",
+  "minutes": 30,
+  "baseline_p99_ms": 84.75000000000045,
+  "baseline_notes": [],
+  "config": {
+    "window_minutes": 15,
+    "step_seconds": 15,
+    "poll_seconds": 15,
+    "trigger": "bocpd_and_slo",
+    "recent_cp_seconds": 60,
+    "slo": {
+      "service": "frontend",
+      "p99_factor": 1.2,
+      "error_rate": 0.01,
+      "consecutive": 3,
+      "rate_window": "2m"
+    },
+    "slo_only_after_seconds": 180,
+    "t_max_detect_seconds": 300
+  },
+  "triggers": [],
+  "ticks": 113,
+  "slo_breach_ticks": 0,
+  "ticks_with_recent_cp": 0,
+  "false_triggers_per_hour": 0.0
+}

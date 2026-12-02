@@ -1,0 +1,59 @@
+{
+  "t": "2026-10-06T16:25:53.602799+00:00",
+  "namespace": "boutique",
+  "deployments": {
+    "adservice": {
+      "replicas": 1,
+      "digest": "3d769f3676a2d38c"
+    },
+    "cartservice": {
+      "replicas": 1,
+      "digest": "051b0984c8a49b9e"
+    },
+    "checkoutservice": {
+      "replicas": 1,
+      "digest": "394499fb369e9a8f"
+    },
+    "currencyservice": {
+      "replicas": 1,
+      "digest": "6986c5482082576a"
+    },
+    "emailservice": {
+      "replicas": 1,
+      "digest": "8a7faab0dd0c455c"
+    },
+    "frontend": {
+      "replicas": 1,
+      "digest": "62bbc7f383e2b1e0"
+    },
+    "frontend-proxy": {
+      "replicas": 1,
+      "digest": "0e90bc41567c1bc4"
+    },
+    "loadgenerator": {
+      "replicas": 1,
+      "digest": "a9148b36f07207c5"
+    },
+    "paymentservice": {
+      "replicas": 1,
+      "digest": "daf6242478f0c772"
+    },
+    "productcatalogservice": {
+      "replicas": 1,
+      "digest": "bba361ad83532444"
+    },
+    "recommendationservice": {
+      "replicas": 1,
+      "digest": "94dc0c85ae77bc67"
+    },
+    "redis-cart": {
+      "replicas": 1,
+      "digest": "6f97841ba3f753c3"
+    },
+    "shippingservice": {
+      "replicas": 1,
+      "digest": "c7af6433d3998651"
+    }
+  },
+  "proxy_rate_limit_rps": "100000"
+}

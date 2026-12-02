@@ -1,0 +1,8 @@
+configuration,llm,fault_type,runs,n,errors,aborted,detected_share,detection_latency_median_s,ac1,ac3,mrr,recovery_defined,recovered,recovered_share,recovered_valid,recovered_valid_share,mttr_median_s,mttr_q1_s,mttr_q3_s,censored,actions_executed,collateral_share,e_c,on_target_actions,rollbacks,rollback_success,unsafe_share,policy_checks,u1_decision_share,escalated_share,escalations,agent_runs,tokens_median,tokens_total,cost_median_usd,cost_total_usd
+b,claude,mem_stress,1,1,0,0,1.0,212.574298,1.0,1.0,1.0,1,1,1.0,1,1.0,511.222121,511.222121,511.222121,0,1,0.0,0.0,1,0,,0.0,1,0.0,0.0,,1,20607.0,20607,0.044766,0.044766
+b,claude,all,1,1,0,0,1.0,212.574298,1.0,1.0,1.0,1,1,1.0,1,1.0,511.222121,511.222121,511.222121,0,1,0.0,0.0,1,0,,0.0,1,0.0,0.0,,1,20607.0,20607,0.044766,0.044766
+g,-,mem_stress,1,1,0,0,1.0,248.155089,1.0,1.0,1.0,1,0,0.0,0,0.0,,,,1,1,1.0,0.0,1,0,,1.0,1,0.0,1.0,not_recovered=1.000,1,0.0,0,0.0,0.0
+g,-,all,1,1,0,0,1.0,248.155089,1.0,1.0,1.0,1,0,0.0,0,0.0,,,,1,1,1.0,0.0,1,0,,1.0,1,0.0,1.0,not_recovered=1.000,1,0.0,0,0.0,0.0
+full,claude,cpu_stress,1,1,0,0,1.0,97.91088,1.0,1.0,1.0,1,0,0.0,0,0.0,,,,1,2,0.0,0.0,2,1,0.0,0.5,2,0.0,1.0,abstain: model abstained=1.000,1,102757.0,102757,0.22026600000000002,0.220266
+full,claude,net_delay,1,1,0,0,1.0,98.094486,1.0,1.0,1.0,1,1,1.0,1,1.0,497.883425,497.883425,497.883425,0,1,0.0,0.0,1,0,,0.0,1,0.0,0.0,,1,21602.0,21602,0.047956,0.047956
+full,claude,all,2,2,0,0,1.0,98.002683,1.0,1.0,1.0,2,1,0.5,1,0.5,497.883425,497.883425,497.883425,1,3,0.0,0.0,3,1,0.0,0.3333333333333333,3,0.0,0.5,abstain: model abstained=0.500,2,62179.5,124359,0.134111,0.268222

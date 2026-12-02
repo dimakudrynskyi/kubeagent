@@ -1,0 +1,145 @@
+# OpenTelemetry Collector (contrib): receives OTLP traces from Online Boutique,
+# forwards them to Jaeger and derives RED metrics per service (spanmetrics connector)
+# that Prometheus scrapes on :8889.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: otel-collector-config
+  namespace: observability
+data:
+  config.yaml: |
+    receivers:
+      otlp:
+        protocols:
+          grpc:
+            endpoint: 0.0.0.0:4317
+          http:
+            endpoint: 0.0.0.0:4318
+
+    processors:
+      batch:
+        timeout: 5s
+      memory_limiter:
+        check_interval: 5s
+        limit_mib: 400
+        spike_limit_mib: 100
+
+    connectors:
+      spanmetrics:
+        namespace: traces.span.metrics
+        histogram:
+          explicit:
+            buckets: [1ms, 2ms, 3ms, 5ms, 8ms, 12ms, 20ms, 35ms, 50ms, 75ms, 100ms, 150ms, 250ms, 400ms, 600ms, 1s, 1.5s, 2.5s, 5s, 10s]
+        dimensions:
+          - name: rpc.service      # callee seen from client spans → latency of untraced services
+          - name: rpc.method
+          - name: http.route
+          - name: rpc.grpc.status_code
+        exemplars:
+          enabled: false
+        metrics_flush_interval: 15s
+        resource_metrics_key_attributes:
+          - service.name
+
+    exporters:
+      otlp/jaeger:
+        endpoint: jaeger.observability.svc:4317
+        tls:
+          insecure: true
+      prometheus:
+        endpoint: 0.0.0.0:8889
+        resource_to_telemetry_conversion:
+          enabled: true
+      debug:
+        verbosity: basic
+
+    service:
+      pipelines:
+        traces:
+          receivers: [otlp]
+          processors: [memory_limiter, batch]
+          exporters: [spanmetrics, otlp/jaeger]
+        metrics/spanmetrics:
+          receivers: [spanmetrics]
+          processors: [batch]
+          exporters: [prometheus]
+      telemetry:
+        metrics:
+          level: basic
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: otel-collector
+  namespace: observability
+  labels:
+    app: otel-collector
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: otel-collector
+  template:
+    metadata:
+      labels:
+        app: otel-collector
+    spec:
+      nodeSelector:
+        role: control
+      containers:
+        - name: collector
+          image: otel/opentelemetry-collector-contrib:0.161.0
+          args: ["--config=/etc/otel/config.yaml"]
+          ports:
+            - name: otlp-grpc
+              containerPort: 4317
+            - name: otlp-http
+              containerPort: 4318
+            - name: prom
+              containerPort: 8889
+          volumeMounts:
+            - name: config
+              mountPath: /etc/otel
+          resources:
+            requests: { cpu: 100m, memory: 256Mi }
+            limits: { memory: 512Mi }
+      volumes:
+        - name: config
+          configMap:
+            name: otel-collector-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: otel-collector
+  namespace: observability
+  labels:
+    app: otel-collector
+spec:
+  selector:
+    app: otel-collector
+  ports:
+    - name: otlp-grpc
+      port: 4317
+      targetPort: 4317
+    - name: otlp-http
+      port: 4318
+      targetPort: 4318
+    - name: prom
+      port: 8889
+      targetPort: 8889
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: otel-collector
+  namespace: observability
+  labels:
+    release: kps
+spec:
+  selector:
+    matchLabels:
+      app: otel-collector
+  endpoints:
+    - port: prom
+      interval: 15s

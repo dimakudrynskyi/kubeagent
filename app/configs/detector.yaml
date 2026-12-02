@@ -1,0 +1,14 @@
+# Detector parameters (ARCHITECTURE.md §5 step 3; ADR-012). Snapshotted into every run record.
+window_minutes: 15        # sliding window fed to BOCPD; longer normal history shortens the detection lag
+step_seconds: 15          # grid step (= Prometheus scrape interval)
+poll_seconds: 15          # how often the detector re-evaluates
+trigger: bocpd_and_slo    # bocpd_and_slo | bocpd_only | slo_only
+recent_cp_seconds: 60     # a BOCPD change point counts only if it is at most this old
+slo:
+  service: frontend
+  p99_factor: 1.2         # breach if p99 > 1.2 × baseline p99 (baseline = p90 of the healthy series, ADR-019)
+  error_rate: 0.01        # breach if 5xx share ≥ 1 %
+  consecutive: 3          # samples in a row required (healthy p99 at ~5 rps spikes >1.2x in 18% of samples)
+  rate_window: 2m         # Prometheus rate window of the SLO series (smoother p99 at low RPS)
+slo_only_after_seconds: 180   # with trigger=bocpd_and_slo: fall back to SLO-only after this long a breach
+t_max_detect_seconds: 300     # give up (Detection.trigger = timeout) after this long since injection

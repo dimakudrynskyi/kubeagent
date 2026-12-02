@@ -1,0 +1,16 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {"text": "{\"target\": \"cartservice\", \"fault_hypothesis\": \"cpu_saturation\", \"action\": \"scale_up\", \"params\": {\"delta\": 1, \"rps\": null, \"to_revision\": null}, \"evidence\": [\"#1 pods restarted\"], \"confidence\": 0.7, \"abstain\": false}"}
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {"promptTokenCount": 900, "candidatesTokenCount": 60, "thoughtsTokenCount": 12, "totalTokenCount": 972},
+  "modelVersion": "gemini-3.8-flash"
+}

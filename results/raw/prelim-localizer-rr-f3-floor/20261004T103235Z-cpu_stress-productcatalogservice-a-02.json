@@ -1,0 +1,568 @@
+{
+  "schema_version": 1,
+  "run_id": "20261004T103235Z-cpu_stress-productcatalogservice-a-02",
+  "experiment_id": "prelim-localizer-rr-f3-floor",
+  "configuration": "a",
+  "seed": 42,
+  "seq": 2,
+  "t_created": "2026-10-04T10:32:35.113794Z",
+  "scenario": {
+    "id": "cpu_stress-productcatalogservice",
+    "fault_type": "cpu_stress",
+    "target": "productcatalogservice",
+    "params": {
+      "mode": "one",
+      "stressors": {
+        "cpu": {
+          "workers": 1,
+          "load": 100
+        }
+      }
+    }
+  },
+  "versions": {
+    "rcagent_core": "0.1.0",
+    "baro": "0.2.2",
+    "online_boutique": "v0.10.7",
+    "k3s": "v1.37.1+k3s1",
+    "chaos_mesh": "2.8.4",
+    "git_commit": "f357990"
+  },
+  "load": {
+    "generator": "locust",
+    "users": 20,
+    "rate": 2
+  },
+  "config_snapshot": {
+    "detector": {
+      "window_minutes": 15,
+      "step_seconds": 15,
+      "poll_seconds": 15,
+      "trigger": "bocpd_and_slo",
+      "recent_cp_seconds": 60,
+      "slo": {
+        "service": "frontend",
+        "p99_factor": 1.2,
+        "error_rate": 0.01,
+        "consecutive": 3,
+        "rate_window": "2m"
+      },
+      "slo_only_after_seconds": 180,
+      "t_max_detect_seconds": 300
+    },
+    "experiment": {
+      "load": {
+        "generator": "locust",
+        "users": 20,
+        "rate": 2
+      },
+      "baseline_minutes": 5,
+      "baseline_reuse_minutes": 15,
+      "observe_seconds": 60,
+      "t_max_incident_seconds": 600,
+      "health": {
+        "checks": 3,
+        "interval_seconds": 20,
+        "timeout_seconds": 300,
+        "p99_factor": 1.2,
+        "error_rate": 0.01
+      }
+    },
+    "scenarios_file": "configs/scenarios.yaml",
+    "rerank_source_run_id": "20261004T103235Z-cpu_stress-productcatalogservice-a-02",
+    "features": "features-v3"
+  },
+  "baseline": {
+    "t_from": "2026-10-04T10:20:54Z",
+    "t_to": "2026-10-04T10:25:54Z",
+    "p99_ms": {
+      "frontend": 24.868421052631582,
+      "checkoutservice": 23.050000000000004,
+      "productcatalogservice": 4.95,
+      "currencyservice": 4.95,
+      "paymentservice": 4.95,
+      "emailservice": 4.95,
+      "recommendationservice": 4.95,
+      "cartservice": 4.95,
+      "shippingservice": 4.95,
+      "adservice": 4.95,
+      "redis-cart": 0.0,
+      "loadgenerator": 0.0
+    },
+    "error_rate": {
+      "frontend": 0.0,
+      "checkoutservice": 0.0,
+      "productcatalogservice": 0.0,
+      "currencyservice": 0.0,
+      "paymentservice": 0.0,
+      "emailservice": 0.0,
+      "recommendationservice": 0.0,
+      "cartservice": 0.0,
+      "shippingservice": 0.0,
+      "adservice": 0.0,
+      "redis-cart": 0.0,
+      "loadgenerator": 0.0
+    },
+    "rps": {
+      "frontend": 5.494784580498865
+    }
+  },
+  "ground_truth": {
+    "fault_type": "cpu_stress",
+    "target": "productcatalogservice",
+    "t_inject": "2026-10-04T10:32:37.374591Z",
+    "params": {
+      "cpu": {
+        "workers": 1,
+        "load": 100
+      }
+    },
+    "chaos_object": "StressChaos/rc-cpu-stress-productcatalogservice-20261004t103235z-cpu-stress",
+    "deployment_revision_before": null
+  },
+  "detection": {
+    "t_detect": "2026-10-04T10:35:22.492868Z",
+    "trigger": "bocpd_and_slo",
+    "bocpd_index": 60,
+    "t_change_estimate": "2026-10-04T10:32:38.922362Z",
+    "slo_breach_samples": 10,
+    "latency_s": 165.118277
+  },
+  "ranking": {
+    "method": "baro/scale-floor",
+    "version": "0.2.2",
+    "features": "features-v3",
+    "window_from": "2026-10-04T10:20:22Z",
+    "window_to": "2026-10-04T10:36:22Z",
+    "anomaly_index": 50,
+    "ranks": [
+      {
+        "service": "productcatalogservice",
+        "score": 192.93216428575207,
+        "best_metric": "cpu"
+      },
+      {
+        "service": "checkoutservice",
+        "score": 48.12030075187966,
+        "best_metric": "latency-client-50"
+      },
+      {
+        "service": "frontend",
+        "score": 40.72321428571429,
+        "best_metric": "latency-50"
+      },
+      {
+        "service": "emailservice",
+        "score": 4.8500000000000005,
+        "best_metric": "latency-client-99"
+      },
+      {
+        "service": "cartservice",
+        "score": 3.291666666666665,
+        "best_metric": "latency-99"
+      },
+      {
+        "service": "shippingservice",
+        "score": 3.2749999999999906,
+        "best_metric": "latency-99"
+      },
+      {
+        "service": "recommendationservice",
+        "score": 2.1931528662420376,
+        "best_metric": "latency-client-50"
+      },
+      {
+        "service": "currencyservice",
+        "score": 2.0948255851831394,
+        "best_metric": "latency-client-99"
+      },
+      {
+        "service": "paymentservice",
+        "score": 0.5999999999999943,
+        "best_metric": "mem"
+      },
+      {
+        "service": "adservice",
+        "score": 0.5986183957875724,
+        "best_metric": "cpu"
+      },
+      {
+        "service": "loadgenerator",
+        "score": 0.4276913361253444,
+        "best_metric": "cpu"
+      },
+      {
+        "service": "redis-cart",
+        "score": 0.3000000000000007,
+        "best_metric": "mem"
+      }
+    ],
+    "column_ranks": [
+      {
+        "column": "productcatalogservice_cpu",
+        "score": 192.93216428575207
+      },
+      {
+        "column": "checkoutservice_latency-client-50",
+        "score": 48.12030075187966
+      },
+      {
+        "column": "frontend_latency-50",
+        "score": 40.72321428571429
+      },
+      {
+        "column": "checkoutservice_latency-90",
+        "score": 10.62330623306233
+      },
+      {
+        "column": "checkoutservice_latency-client-99",
+        "score": 9.241052631578942
+      },
+      {
+        "column": "checkoutservice_latency-99",
+        "score": 8.876823338735822
+      },
+      {
+        "column": "checkoutservice_latency-50",
+        "score": 6.696428571428573
+      },
+      {
+        "column": "emailservice_latency-client-99",
+        "score": 4.8500000000000005
+      },
+      {
+        "column": "cartservice_latency-99",
+        "score": 3.291666666666665
+      },
+      {
+        "column": "shippingservice_latency-99",
+        "score": 3.2749999999999906
+      },
+      {
+        "column": "recommendationservice_latency-client-50",
+        "score": 2.1931528662420376
+      },
+      {
+        "column": "currencyservice_latency-client-99",
+        "score": 2.0948255851831394
+      },
+      {
+        "column": "productcatalogservice_mem",
+        "score": 1.891472868217055
+      },
+      {
+        "column": "recommendationservice_latency-50",
+        "score": 1.4912280701754392
+      },
+      {
+        "column": "currencyservice_cpu",
+        "score": 1.3667075968447913
+      },
+      {
+        "column": "recommendationservice_cpu",
+        "score": 1.195822883027309
+      },
+      {
+        "column": "cartservice_cpu",
+        "score": 1.1443246284983422
+      },
+      {
+        "column": "frontend_mem",
+        "score": 0.8709677419354854
+      },
+      {
+        "column": "emailservice_latency-client-50",
+        "score": 0.8333333333333339
+      },
+      {
+        "column": "paymentservice_mem",
+        "score": 0.5999999999999943
+      },
+      {
+        "column": "adservice_cpu",
+        "score": 0.5986183957875724
+      },
+      {
+        "column": "productcatalogservice_latency-client-50",
+        "score": 0.5509304603330065
+      },
+      {
+        "column": "paymentservice_cpu",
+        "score": 0.5079434312487103
+      },
+      {
+        "column": "loadgenerator_cpu",
+        "score": 0.4276913361253444
+      },
+      {
+        "column": "checkoutservice_cpu",
+        "score": 0.40000375738658817
+      },
+      {
+        "column": "loadgenerator_mem",
+        "score": 0.3999999999999915
+      },
+      {
+        "column": "frontend_cpu",
+        "score": 0.30790766492741156
+      },
+      {
+        "column": "redis-cart_mem",
+        "score": 0.3000000000000007
+      },
+      {
+        "column": "shippingservice_mem",
+        "score": 0.2999999999999998
+      },
+      {
+        "column": "adservice_mem",
+        "score": 0.29999999999999716
+      },
+      {
+        "column": "emailservice_cpu",
+        "score": 0.25910941283132544
+      },
+      {
+        "column": "redis-cart_cpu",
+        "score": 0.24727440478144666
+      },
+      {
+        "column": "emailservice_mem",
+        "score": 0.20000000000000284
+      },
+      {
+        "column": "cartservice_mem",
+        "score": 0.20000000000000048
+      },
+      {
+        "column": "recommendationservice_mem",
+        "score": 0.19999999999999574
+      },
+      {
+        "column": "shippingservice_cpu",
+        "score": 0.15762944250458272
+      },
+      {
+        "column": "recommendationservice_latency-90",
+        "score": 0.15313758379785736
+      },
+      {
+        "column": "cartservice_latency-90",
+        "score": 0.13170731707316996
+      },
+      {
+        "column": "shippingservice_latency-90",
+        "score": 0.13043478260869534
+      },
+      {
+        "column": "productcatalogservice_latency-client-99",
+        "score": 0.12456703844531082
+      },
+      {
+        "column": "checkoutservice_mem",
+        "score": 0.09999999999999964
+      },
+      {
+        "column": "recommendationservice_latency-99",
+        "score": 0.09964455933435658
+      },
+      {
+        "column": "recommendationservice_latency-client-99",
+        "score": 0.09736936124516928
+      },
+      {
+        "column": "cartservice_latency-50",
+        "score": 0.0731707317073167
+      },
+      {
+        "column": "shippingservice_latency-50",
+        "score": 0.07246376811594235
+      },
+      {
+        "column": "adservice_latency-99",
+        "score": 0.037499999999999645
+      },
+      {
+        "column": "currencyservice_latency-client-50",
+        "score": 0.03640557068069006
+      },
+      {
+        "column": "frontend_latency-90",
+        "score": 0.03510197117595205
+      },
+      {
+        "column": "adservice_latency-90",
+        "score": 0.034090909090908283
+      },
+      {
+        "column": "frontend_latency-99",
+        "score": 0.029335683761337106
+      },
+      {
+        "column": "productcatalogservice_latency-90",
+        "score": 0.023881728582258788
+      },
+      {
+        "column": "adservice_latency-50",
+        "score": 0.018939393939394034
+      },
+      {
+        "column": "productcatalogservice_latency-50",
+        "score": 0.013267626990143722
+      },
+      {
+        "column": "productcatalogservice_latency-99",
+        "score": 0.000037597550595917186
+      },
+      {
+        "column": "currencyservice_latency-90",
+        "score": 8.881784197001252e-16
+      },
+      {
+        "column": "paymentservice_latency-90",
+        "score": 8.881784197001252e-16
+      },
+      {
+        "column": "emailservice_latency-90",
+        "score": 8.881784197001252e-16
+      },
+      {
+        "column": "frontend_error",
+        "score": 0.0
+      },
+      {
+        "column": "checkoutservice_error",
+        "score": 0.0
+      },
+      {
+        "column": "checkoutservice_error-client",
+        "score": 0.0
+      },
+      {
+        "column": "productcatalogservice_error-client",
+        "score": 0.0
+      },
+      {
+        "column": "currencyservice_latency-50",
+        "score": 0.0
+      },
+      {
+        "column": "currencyservice_latency-99",
+        "score": 0.0
+      },
+      {
+        "column": "paymentservice_latency-99",
+        "score": 0.0
+      },
+      {
+        "column": "paymentservice_error",
+        "score": 0.0
+      },
+      {
+        "column": "paymentservice_latency-client-99",
+        "score": 0.0
+      },
+      {
+        "column": "paymentservice_error-client",
+        "score": 0.0
+      },
+      {
+        "column": "emailservice_latency-99",
+        "score": 0.0
+      },
+      {
+        "column": "recommendationservice_error-client",
+        "score": 0.0
+      },
+      {
+        "column": "currencyservice_mem",
+        "score": -0.15686274509803516
+      }
+    ],
+    "column_ranks_baro": [
+      "productcatalogservice_cpu",
+      "currencyservice_latency-client-99",
+      "frontend_latency-50",
+      "checkoutservice_latency-client-50",
+      "checkoutservice_latency-90",
+      "checkoutservice_latency-client-99",
+      "checkoutservice_latency-99",
+      "recommendationservice_latency-client-50",
+      "checkoutservice_latency-50",
+      "emailservice_latency-client-99",
+      "recommendationservice_latency-50",
+      "currencyservice_latency-client-50",
+      "paymentservice_cpu",
+      "cartservice_latency-99",
+      "shippingservice_latency-99",
+      "adservice_cpu",
+      "productcatalogservice_latency-client-50",
+      "productcatalogservice_mem",
+      "paymentservice_mem",
+      "loadgenerator_cpu",
+      "emailservice_cpu",
+      "currencyservice_cpu",
+      "loadgenerator_mem",
+      "checkoutservice_cpu",
+      "recommendationservice_cpu",
+      "cartservice_cpu",
+      "adservice_mem",
+      "frontend_mem",
+      "shippingservice_cpu",
+      "redis-cart_cpu",
+      "recommendationservice_mem",
+      "shippingservice_mem",
+      "frontend_cpu",
+      "cartservice_mem",
+      "recommendationservice_latency-90",
+      "cartservice_latency-90",
+      "shippingservice_latency-90",
+      "productcatalogservice_latency-client-99",
+      "recommendationservice_latency-99",
+      "recommendationservice_latency-client-99",
+      "productcatalogservice_latency-90",
+      "productcatalogservice_latency-50",
+      "cartservice_latency-50",
+      "adservice_latency-99",
+      "frontend_latency-90",
+      "adservice_latency-90",
+      "frontend_latency-99",
+      "adservice_latency-50",
+      "productcatalogservice_latency-99",
+      "redis-cart_mem",
+      "emailservice_mem",
+      "checkoutservice_mem",
+      "currencyservice_latency-90",
+      "paymentservice_latency-90",
+      "emailservice_latency-90",
+      "currencyservice_latency-99",
+      "paymentservice_latency-99",
+      "paymentservice_latency-client-99",
+      "currencyservice_mem"
+    ]
+  },
+  "fault_events": [],
+  "agent": null,
+  "policy_checks": [],
+  "actions": [],
+  "slo_checks": [],
+  "rollbacks": [],
+  "outcome": {
+    "status": "completed",
+    "recovered": null,
+    "t_recovered": null,
+    "escalated": false,
+    "reason": null
+  },
+  "cleanup": {
+    "t_start": "2026-10-04T10:37:23.566881Z",
+    "t_end": "2026-10-04T10:42:09.992975Z",
+    "healthy_after_s": 283.990678,
+    "notes": []
+  },
+  "notes": [
+    "baseline attempt 1: unstable (38% of samples > 2x median); waiting 60s",
+    "baseline attempt 2: unstable (trend 91 -> 25 ms between window thirds); waiting 60s",
+    "rerank: ranking recomputed with features-v3 from 20261004T103235Z-cpu_stress-productcatalogservice-a-02"
+  ]
+}

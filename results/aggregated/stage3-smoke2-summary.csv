@@ -1,0 +1,5 @@
+configuration,llm,fault_type,runs,n,errors,aborted,detected_share,detection_latency_median_s,ac1,ac3,mrr,recovery_defined,recovered,recovered_share,recovered_valid,recovered_valid_share,mttr_median_s,mttr_q1_s,mttr_q3_s,censored,actions_executed,collateral_share,e_c,on_target_actions,rollbacks,rollback_success,unsafe_share,policy_checks,u1_decision_share,escalated_share,escalations,agent_runs,tokens_median,tokens_total,cost_median_usd,cost_total_usd
+b,claude,mem_stress,1,1,0,0,1.0,227.265758,1.0,1.0,1.0,1,1,1.0,1,1.0,741.048412,741.048412,741.048412,0,2,0.0,0.0,2,1,1.0,0.0,2,0.0,0.0,,1,50032.0,50032,0.1094,0.1094
+b,claude,all,1,1,0,0,1.0,227.265758,1.0,1.0,1.0,1,1,1.0,1,1.0,741.048412,741.048412,741.048412,0,2,0.0,0.0,2,1,1.0,0.0,2,0.0,0.0,,1,50032.0,50032,0.1094,0.1094
+full,claude,bad_deploy,1,1,0,0,1.0,96.815684,1.0,1.0,1.0,1,1,1.0,1,1.0,321.182583,321.182583,321.182583,0,1,0.0,0.0,1,0,,0.0,1,0.0,0.0,,1,27762.0,27762,0.061076000000000005,0.061076
+full,claude,all,1,1,0,0,1.0,96.815684,1.0,1.0,1.0,1,1,1.0,1,1.0,321.182583,321.182583,321.182583,0,1,0.0,0.0,1,0,,0.0,1,0.0,0.0,,1,27762.0,27762,0.061076000000000005,0.061076

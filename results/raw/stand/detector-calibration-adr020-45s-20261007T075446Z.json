@@ -1,0 +1,47 @@
+{
+  "t_start": "2026-10-07T07:24:35.433244+00:00",
+  "minutes": 30,
+  "purpose": "ADR-020 slo_only_after_seconds=45",
+  "baseline_p99_ms": 28.512500000000042,
+  "baseline_notes": [],
+  "config": {
+    "window_minutes": 15,
+    "step_seconds": 15,
+    "poll_seconds": 15,
+    "trigger": "bocpd_and_slo",
+    "recent_cp_seconds": 60,
+    "slo": {
+      "service": "frontend",
+      "p99_factor": 1.2,
+      "error_rate": 0.01,
+      "consecutive": 3,
+      "rate_window": "2m"
+    },
+    "slo_only_after_seconds": 45,
+    "t_max_detect_seconds": 300
+  },
+  "triggers": [
+    {
+      "t": "2026-10-07T07:25:59.669204+00:00",
+      "trigger": "slo_only",
+      "cps": [],
+      "p99_ms": 38.33000000000004,
+      "error_rate": 0.0,
+      "slo_consecutive": 4
+    },
+    {
+      "t": "2026-10-07T07:45:16.502678+00:00",
+      "trigger": "slo_only",
+      "cps": [
+        44,
+        45
+      ],
+      "p99_ms": 34.70000000000018,
+      "error_rate": 0.0,
+      "slo_consecutive": 4
+    }
+  ],
+  "ticks": 108,
+  "slo_breach_ticks": 11,
+  "false_triggers_per_hour": 4
+}

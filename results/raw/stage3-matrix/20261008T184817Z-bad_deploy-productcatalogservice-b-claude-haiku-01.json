@@ -1,0 +1,331 @@
+{
+  "schema_version": 1,
+  "run_id": "20261008T184817Z-bad_deploy-productcatalogservice-b-claude-haiku-01",
+  "experiment_id": "stage3-matrix",
+  "configuration": "b",
+  "seed": 42,
+  "seq": 1,
+  "t_created": "2026-10-08T18:48:17.572350Z",
+  "scenario": {
+    "id": "bad_deploy-productcatalogservice",
+    "fault_type": "bad_deploy",
+    "target": "productcatalogservice",
+    "params": {
+      "env": {
+        "EXTRA_LATENCY": "800ms"
+      }
+    }
+  },
+  "versions": {
+    "rcagent_core": "0.1.0",
+    "baro": "0.2.2",
+    "online_boutique": "v0.10.7",
+    "k3s": "v1.37.1+k3s1",
+    "chaos_mesh": "2.8.4",
+    "git_commit": "56904fe",
+    "git_dirty": false
+  },
+  "load": {
+    "generator": "locust",
+    "users": 20,
+    "rate": 2
+  },
+  "config_snapshot": {
+    "detector": {
+      "window_minutes": 15,
+      "step_seconds": 15,
+      "poll_seconds": 15,
+      "trigger": "bocpd_and_slo",
+      "recent_cp_seconds": 60,
+      "slo": {
+        "service": "frontend",
+        "p99_factor": 1.2,
+        "error_rate": 0.01,
+        "consecutive": 3,
+        "rate_window": "2m"
+      },
+      "slo_only_after_seconds": 180,
+      "t_max_detect_seconds": 300
+    },
+    "experiment": {
+      "load": {
+        "generator": "locust",
+        "users": 20,
+        "rate": 2
+      },
+      "baseline_minutes": 5,
+      "baseline_reuse_minutes": 15,
+      "baseline_frontend_max_factor": 2.0,
+      "baseline_frontend_p99_max_ms": 200,
+      "observe_seconds": 60,
+      "t_max_incident_seconds": 1800,
+      "remediation_timeout_seconds": 1800,
+      "configurations": [
+        "a",
+        "b",
+        "v",
+        "g",
+        "full"
+      ],
+      "llms": [
+        "claude-haiku",
+        "gemini",
+        "ollama"
+      ],
+      "runs_per_fault": 10,
+      "mode": "auto",
+      "health": {
+        "checks": 5,
+        "interval_seconds": 20,
+        "timeout_seconds": 600,
+        "p99_factor": 1.2,
+        "error_rate": 0.01
+      }
+    },
+    "scenarios_file": "configs/scenarios.yaml",
+    "golden": {
+      "file": "golden-20261006T162553Z.json",
+      "sha256": "87ab635467a5ba1caabf2a8b5867589eec1d22b6f32bd21d0c4f675efd2fe623"
+    },
+    "baseline_p99_limit": {
+      "limit_ms": 57.025,
+      "source": "2 x 28.5 ms (detector-calibration-adr020-45s-20261007T075446Z.json)"
+    },
+    "llm_budget": {
+      "caps": {
+        "incident_usd": 0.25,
+        "daily_usd": 10.0,
+        "total_usd": 20.0
+      },
+      "prices_date": "2026-10-03"
+    },
+    "prompts": {
+      "version": "prompts-v3",
+      "digest": "69c24ab2c9a2"
+    },
+    "policy_digest": "4eaec8cfe9fe726308edec58344f6a874a4b96119cfa708c391f4becdf3c2ce9",
+    "actuator": {
+      "policy_digest": "4eaec8cfe9fe726308edec58344f6a874a4b96119cfa708c391f4becdf3c2ce9",
+      "version": "0.1.0"
+    },
+    "run": {
+      "configuration": "b",
+      "llm": "claude-haiku",
+      "mode": "auto",
+      "brain": "inprocess",
+      "post_detection_wait_s": 0,
+      "clean_gap_s": 300,
+      "block_position": 4,
+      "invocation": "20261008T121323Z",
+      "plan_seed": 42,
+      "matrix_args": {
+        "runs": null,
+        "runs_per_fault": 10,
+        "configurations": [
+          "a",
+          "b",
+          "v",
+          "g",
+          "full"
+        ],
+        "llms": [
+          "claude-haiku",
+          "gemini",
+          "ollama"
+        ],
+        "pause_s": 60,
+        "only_fault": null,
+        "seed": 42,
+        "brain": "inprocess",
+        "allow_dirty": false,
+        "allow_config_change": true,
+        "code_version_source": ".git-commit"
+      }
+    },
+    "policy": {
+      "version": 1,
+      "k": 3,
+      "n_max": 3,
+      "t_wait_seconds": 120,
+      "checks": 3,
+      "check_interval_seconds": 20,
+      "verify_window_seconds": 240,
+      "p99_factor": 1.2,
+      "p99_floor_ms": 10.0,
+      "error_rate": 0.01,
+      "min_calls_per_window": 60,
+      "min_failed_calls": 3,
+      "max_replicas": 3,
+      "traffic_limit_rps": 3,
+      "allowed": {
+        "cpu_stress": [
+          "scale_up",
+          "restart_pod",
+          "traffic_limit"
+        ],
+        "mem_stress": [
+          "restart_pod",
+          "scale_up"
+        ],
+        "net_delay": [
+          "restart_pod"
+        ],
+        "bad_deploy": [
+          "rollback_deployment"
+        ]
+      },
+      "undo": {
+        "restart_pod": "none",
+        "rollback_deployment": "roll_forward",
+        "scale_up": "scale_to_before",
+        "traffic_limit": "remove_limit"
+      },
+      "min_evidence": 2
+    },
+    "llm": {
+      "name": "claude-haiku",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
+      "temperature": null,
+      "max_tokens": 8000,
+      "price_in_per_m": 0.1,
+      "price_out_per_m": 0.5,
+      "price_cache_write_per_m": 0.125,
+      "price_cache_write_1h_per_m": 0.2,
+      "price_cache_read_per_m": 0.01,
+      "nominal_price_in_per_m": null,
+      "nominal_price_out_per_m": null,
+      "nominal_price_cache_read_per_m": null,
+      "host_env": null,
+      "options": {
+        "effort": "low",
+        "thinking": {
+          "type": "adaptive",
+          "display": "summarized"
+        },
+        "cache": {
+          "prefix_ttl": "5m",
+          "messages_ttl": "5m"
+        }
+      }
+    },
+    "config_digest": "b07fde028361060f1cf1ffb3b0213ecbbc11c215b0281a24cfa3a3ade7136f68"
+  },
+  "baseline": {
+    "t_from": "2026-10-08T18:47:48Z",
+    "t_to": "2026-10-08T18:52:48Z",
+    "p99_ms": {
+      "frontend": 31.54999999999982,
+      "checkoutservice": 18.559999999999995,
+      "productcatalogservice": 0.9909642857142857,
+      "currencyservice": 0.991164021164021,
+      "paymentservice": 0.9900000000000001,
+      "emailservice": 0.9900000000000001,
+      "recommendationservice": 2.8777777777777773,
+      "cartservice": 2.746666666666665,
+      "shippingservice": 1.7150000000000039,
+      "adservice": 1.8560000000000008,
+      "redis-cart": 0.0,
+      "loadgenerator": 0.0
+    },
+    "error_rate": {
+      "frontend": 0.0,
+      "checkoutservice": 0.0,
+      "productcatalogservice": 0.0,
+      "currencyservice": 0.0,
+      "paymentservice": 0.0,
+      "emailservice": 0.0,
+      "recommendationservice": 0.0,
+      "cartservice": 0.0,
+      "shippingservice": 0.0,
+      "adservice": 0.0,
+      "redis-cart": 0.0,
+      "loadgenerator": 0.0
+    },
+    "rps": {
+      "frontend": 5.27845804988662
+    },
+    "p99_statistic": "p90"
+  },
+  "ground_truth": {
+    "fault_type": "bad_deploy",
+    "target": "productcatalogservice",
+    "t_inject": "2026-10-08T18:52:51.172142Z",
+    "params": {
+      "env": {
+        "EXTRA_LATENCY": "800ms"
+      },
+      "revision_after": 53
+    },
+    "chaos_object": null,
+    "deployment_revision_before": 52
+  },
+  "detection": null,
+  "ranking": null,
+  "fault_events": [
+    {
+      "t": "2026-10-08T18:52:53.150298+00:00",
+      "kind": "pods_changed",
+      "new": [
+        "productcatalogservice-674466f99c-n5l89#0"
+      ],
+      "gone": [
+        "productcatalogservice-6487bf656c-ntw5r#0"
+      ]
+    }
+  ],
+  "revisions_at_start": {
+    "adservice": 1,
+    "cartservice": 5,
+    "checkoutservice": 38,
+    "currencyservice": 2,
+    "emailservice": 2,
+    "frontend": 18,
+    "frontend-proxy": 12,
+    "loadgenerator": 2,
+    "paymentservice": 2,
+    "productcatalogservice": 52,
+    "recommendationservice": 3,
+    "redis-cart": 1,
+    "shippingservice": 1
+  },
+  "timings": {
+    "t_baseline_from": "2026-10-08T18:47:48Z",
+    "t_baseline_to": "2026-10-08T18:52:48Z",
+    "t_clean_since": "2026-10-08T18:47:48Z",
+    "t_cleanup_start": "2026-10-08T18:53:35.881972Z",
+    "t_cleanup_end": "2026-10-08T18:56:59.055230Z"
+  },
+  "llm": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5"
+  },
+  "mode": "auto",
+  "agent": null,
+  "policy_checks": [],
+  "actions": [],
+  "slo_checks": [],
+  "rollbacks": [],
+  "outcome": {
+    "status": "aborted",
+    "recovered": null,
+    "t_recovered": null,
+    "t_confirmed": null,
+    "escalated": false,
+    "reason": "interrupted",
+    "escalation_reason": null,
+    "actions_total": 0,
+    "unsafe_actions": 0,
+    "recovered_after_rollback": false
+  },
+  "cleanup": {
+    "t_start": "2026-10-08T18:53:35.881972Z",
+    "t_end": "2026-10-08T18:56:59.055230Z",
+    "healthy_after_s": 200.127204,
+    "notes": [],
+    "undone_actions": []
+  },
+  "notes": [
+    "cached baseline 2026-10-08T18:36:02+00:00 starts before the clean period (2026-10-08T18:47:48+00:00): re-measured"
+  ]
+}

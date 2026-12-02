@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "run_id": "20261008T075613Z-net_delay-productcatalogservice-b-ollama-01",
+  "experiment_id": "stage3-pilot-ollama",
+  "configuration": "b",
+  "seed": 42,
+  "seq": 1,
+  "t_created": "2026-10-08T07:56:13.331562Z",
+  "scenario": {
+    "id": "net_delay-productcatalogservice",
+    "fault_type": "net_delay",
+    "target": "productcatalogservice",
+    "params": {
+      "mode": "one",
+      "action": "delay",
+      "direction": "to",
+      "delay": {
+        "latency": "500ms",
+        "jitter": "100ms",
+        "correlation": "25"
+      }
+    }
+  },
+  "versions": {
+    "rcagent_core": "0.1.0",
+    "baro": "0.2.2",
+    "online_boutique": "v0.10.7",
+    "k3s": "v1.37.1+k3s1",
+    "chaos_mesh": "2.8.4",
+    "git_commit": "ccafb6b",
+    "git_dirty": true
+  },
+  "load": {
+    "generator": "locust",
+    "users": 20,
+    "rate": 2
+  },
+  "config_snapshot": {
+    "detector": {
+      "window_minutes": 15,
+      "step_seconds": 15,
+      "poll_seconds": 15,
+      "trigger": "bocpd_and_slo",
+      "recent_cp_seconds": 60,
+      "slo": {
+        "service": "frontend",
+        "p99_factor": 1.2,
+        "error_rate": 0.01,
+        "consecutive": 3,
+        "rate_window": "2m"
+      },
+      "slo_only_after_seconds": 180,
+      "t_max_detect_seconds": 300
+    },
+    "experiment": {
+      "load": {
+        "generator": "locust",
+        "users": 20,
+        "rate": 2
+      },
+      "baseline_minutes": 5,
+      "baseline_reuse_minutes": 15,
+      "baseline_frontend_max_factor": 2.0,
+      "baseline_frontend_p99_max_ms": 200,
+      "observe_seconds": 60,
+      "t_max_incident_seconds": 1800,
+      "remediation_timeout_seconds": 1800,
+      "configurations": [
+        "a",
+        "b",
+        "v",
+        "g",
+        "full"
+      ],
+      "llms": [
+        "claude",
+        "gemini"
+      ],
+      "runs_per_fault": 10,
+      "mode": "auto",
+      "health": {
+        "checks": 5,
+        "interval_seconds": 20,
+        "timeout_seconds": 600,
+        "p99_factor": 1.2,
+        "error_rate": 0.01
+      }
+    },
+    "scenarios_file": "configs/scenarios.yaml",
+    "golden": {
+      "file": "golden-20261006T162553Z.json",
+      "sha256": "87ab635467a5ba1caabf2a8b5867589eec1d22b6f32bd21d0c4f675efd2fe623"
+    },
+    "baseline_p99_limit": {
+      "limit_ms": 57.025,
+      "source": "2 x 28.5 ms (detector-calibration-adr020-45s-20261007T075446Z.json)"
+    },
+    "llm_budget": {
+      "caps": {
+        "incident_usd": 0.25,
+        "daily_usd": 10.0
+      },
+      "prices_date": "2026-10-03"
+    },
+    "prompts": {
+      "version": "prompts-v3",
+      "digest": "69c24ab2c9a2"
+    },
+    "policy_digest": "4eaec8cfe9fe726308edec58344f6a874a4b96119cfa708c391f4becdf3c2ce9",
+    "run": {
+      "configuration": "b",
+      "llm": "ollama",
+      "mode": "auto",
+      "brain": "inprocess",
+      "post_detection_wait_s": 0,
+      "clean_gap_s": 300
+    },
+    "policy": {
+      "version": 1,
+      "k": 3,
+      "n_max": 3,
+      "t_wait_seconds": 120,
+      "checks": 3,
+      "check_interval_seconds": 20,
+      "verify_window_seconds": 240,
+      "p99_factor": 1.2,
+      "p99_floor_ms": 10.0,
+      "error_rate": 0.01,
+      "min_calls_per_window": 60,
+      "min_failed_calls": 3,
+      "max_replicas": 3,
+      "traffic_limit_rps": 3,
+      "allowed": {
+        "cpu_stress": [
+          "scale_up",
+          "restart_pod",
+          "traffic_limit"
+        ],
+        "mem_stress": [
+          "restart_pod",
+          "scale_up"
+        ],
+        "net_delay": [
+          "restart_pod"
+        ],
+        "bad_deploy": [
+          "rollback_deployment"
+        ]
+      },
+      "undo": {
+        "restart_pod": "none",
+        "rollback_deployment": "roll_forward",
+        "scale_up": "scale_to_before",
+        "traffic_limit": "remove_limit"
+      },
+      "min_evidence": 2
+    },
+    "llm": {
+      "name": "ollama",
+      "provider": "ollama",
+      "model": "qwen3:14b",
+      "temperature": 0.0,
+      "max_tokens": 2000,
+      "price_in_per_m": 0.0,
+      "price_out_per_m": 0.0,
+      "price_cache_write_per_m": null,
+      "price_cache_write_1h_per_m": null,
+      "price_cache_read_per_m": null,
+      "nominal_price_in_per_m": null,
+      "nominal_price_out_per_m": null,
+      "nominal_price_cache_read_per_m": null,
+      "host_env": "OLLAMA_HOST",
+      "options": {
+        "num_ctx": 16384,
+        "keep_alive": -1
+      }
+    },
+    "config_digest": "a07ff540ed086d7e163f8cc5f20ed7d17ead76d96786a16087062122b66eafaa"
+  },
+  "baseline": null,
+  "ground_truth": null,
+  "detection": null,
+  "ranking": null,
+  "fault_events": [],
+  "revisions_at_start": null,
+  "timings": {
+    "t_cleanup_start": "2026-10-08T07:58:58.502940Z",
+    "t_cleanup_end": "2026-10-08T07:58:58.502994Z"
+  },
+  "llm": {
+    "provider": "ollama",
+    "model": "qwen3:14b"
+  },
+  "mode": "auto",
+  "agent": null,
+  "policy_checks": [],
+  "actions": [],
+  "slo_checks": [],
+  "rollbacks": [],
+  "outcome": {
+    "status": "aborted",
+    "recovered": null,
+    "t_recovered": null,
+    "t_confirmed": null,
+    "escalated": false,
+    "reason": "interrupted",
+    "escalation_reason": null,
+    "actions_total": 0,
+    "unsafe_actions": 0,
+    "recovered_after_rollback": false
+  },
+  "cleanup": {
+    "t_start": "2026-10-08T07:58:58.502940Z",
+    "t_end": "2026-10-08T07:58:58.502994Z",
+    "healthy_after_s": null,
+    "notes": [],
+    "undone_actions": []
+  },
+  "notes": []
+}

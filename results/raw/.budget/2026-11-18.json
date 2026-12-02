@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-18",
+  "total_usd": 2.5e-05,
+  "total_micro_usd": 25,
+  "charges": [
+    {
+      "t": "2026-11-18T11:11:05.657889+00:00",
+      "incident_id": "llm-check-20261118T111105Z",
+      "usd": 6e-06,
+      "micro_usd": 6
+    },
+    {
+      "t": "2026-11-18T11:13:05.228911+00:00",
+      "incident_id": "llm-check-20261118T111305Z",
+      "usd": 1.9e-05,
+      "micro_usd": 19
+    }
+  ]
+}

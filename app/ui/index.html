@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>rcagent control plane</title>
+    <script>
+      // Apply the stored theme before the first paint (src/theme/theme.ts keeps it in sync afterwards).
+      (function () {
+        var t = null;
+        try {
+          t = localStorage.getItem("rcagent-theme");
+        } catch (e) {}
+        if (t !== "light" && t !== "dark") t = "dark";
+        document.documentElement.setAttribute("data-theme", t);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

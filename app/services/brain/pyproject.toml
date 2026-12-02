@@ -1,0 +1,23 @@
+[project]
+name = "rcagent-brain"
+version = "0.1.0"
+description = "Brain: the incident remediation orchestrator — SLO before, decision (LLM agent or rules), policy P1-P5, one typed action via the actuator, SLO verification, rollback, feedback, escalation; persistent stages and resume"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "httpx>=0.27",
+    "rcagent-core",
+    "sqlalchemy>=2",
+    "structlog>=24",
+    "uvicorn>=0.30",
+]
+
+[tool.uv.sources]
+rcagent-core = { workspace = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rcagent_brain"]

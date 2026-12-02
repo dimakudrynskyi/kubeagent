@@ -1,0 +1,95 @@
+{
+  "t_start": "2026-10-06T09:37:08.198308+00:00",
+  "minutes": 30,
+  "baseline_p99_ms": 22.099999999999977,
+  "baseline_notes": [
+    "baseline attempt 1: unstable (33% of samples > 2x median); waiting 60s",
+    "baseline attempt 2: unstable (trend 126 -> 20 ms between window thirds); waiting 60s"
+  ],
+  "config": {
+    "window_minutes": 15,
+    "step_seconds": 15,
+    "poll_seconds": 15,
+    "trigger": "bocpd_and_slo",
+    "recent_cp_seconds": 60,
+    "slo": {
+      "service": "frontend",
+      "p99_factor": 1.2,
+      "error_rate": 0.01,
+      "consecutive": 3,
+      "rate_window": "2m"
+    },
+    "slo_only_after_seconds": 180,
+    "t_max_detect_seconds": 300
+  },
+  "triggers": [
+    {
+      "t": "2026-10-06T09:40:05.329076+00:00",
+      "trigger": "bocpd_and_slo",
+      "bocpd_index": 60,
+      "cps": [
+        60
+      ],
+      "p99_ms": 40.700000000000394,
+      "error_rate": 0.0,
+      "slo_consecutive": 8
+    },
+    {
+      "t": "2026-10-06T09:45:42.039263+00:00",
+      "trigger": "bocpd_and_slo",
+      "bocpd_index": 60,
+      "cps": [
+        60
+      ],
+      "p99_ms": 48.85000000000006,
+      "error_rate": 0.0,
+      "slo_consecutive": 8
+    },
+    {
+      "t": "2026-10-06T09:50:59.279005+00:00",
+      "trigger": "slo_only",
+      "bocpd_index": null,
+      "cps": [],
+      "p99_ms": 27.10000000000001,
+      "error_rate": 0.0,
+      "slo_consecutive": 13
+    },
+    {
+      "t": "2026-10-06T09:58:08.134342+00:00",
+      "trigger": "bocpd_and_slo",
+      "bocpd_index": 60,
+      "cps": [
+        60
+      ],
+      "p99_ms": 31.969999999999843,
+      "error_rate": 0.0016638935108153079,
+      "slo_consecutive": 4
+    },
+    {
+      "t": "2026-10-06T09:58:56.114507+00:00",
+      "trigger": "bocpd_and_slo",
+      "bocpd_index": 57,
+      "cps": [
+        57
+      ],
+      "p99_ms": 31.28749999999993,
+      "error_rate": 0.0016694490818030048,
+      "slo_consecutive": 3
+    },
+    {
+      "t": "2026-10-06T10:06:09.684727+00:00",
+      "trigger": "bocpd_and_slo",
+      "bocpd_index": 60,
+      "cps": [
+        60
+      ],
+      "p99_ms": 58.87500000000089,
+      "error_rate": 0.0,
+      "slo_consecutive": 3
+    }
+  ],
+  "ticks": 113,
+  "slo_breach_ticks": 68,
+  "ticks_with_recent_cp": 0,
+  "false_triggers_per_hour": 12.0
+}

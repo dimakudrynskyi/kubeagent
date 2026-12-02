@@ -1,0 +1,97 @@
+# kube-prometheus-stack 91.9.0 — values for the thesis stand.
+# Runs on the control node; small footprint; picks up any ServiceMonitor/PodMonitor.
+
+fullnameOverride: kps
+
+alertmanager:
+  enabled: false
+
+defaultRules:
+  create: false
+
+grafana:
+  enabled: true
+  adminUser: admin
+  # adminPassword is injected by deploy-stack.sh from GRAFANA_ADMIN_PASSWORD (--set).
+  nodeSelector:
+    role: control
+  resources:
+    requests: { cpu: 50m, memory: 128Mi }
+    limits: { memory: 256Mi }
+  grafana.ini:
+    server:
+      root_url: "%(protocol)s://%(domain)s/"
+  sidecar:
+    dashboards:
+      enabled: true
+    datasources:
+      enabled: true
+
+prometheusOperator:
+  nodeSelector:
+    role: control
+  resources:
+    requests: { cpu: 50m, memory: 100Mi }
+    limits: { memory: 200Mi }
+  admissionWebhooks:
+    enabled: false
+  tls:
+    enabled: false
+
+prometheus:
+  prometheusSpec:
+    nodeSelector:
+      role: control
+    retention: 7d
+    retentionSize: 8GB
+    scrapeInterval: 15s
+    evaluationInterval: 30s
+    # Scrape every ServiceMonitor / PodMonitor in the cluster, not only Helm-labelled ones.
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+    resources:
+      requests: { cpu: 200m, memory: 1Gi }
+      limits: { memory: 2Gi }
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: local-path
+          accessModes: ["ReadWriteOnce"]
+          resources:
+            requests:
+              storage: 10Gi
+
+kube-state-metrics:
+  nodeSelector:
+    role: control
+  resources:
+    requests: { cpu: 20m, memory: 64Mi }
+    limits: { memory: 128Mi }
+
+nodeExporter:
+  enabled: true
+
+prometheus-node-exporter:
+  resources:
+    requests: { cpu: 20m, memory: 32Mi }
+    limits: { memory: 64Mi }
+
+# k3s exposes these components differently; disable scrapes that only produce "down" targets.
+kubeControllerManager:
+  enabled: true
+  endpoints: []
+kubeScheduler:
+  enabled: true
+  endpoints: []
+kubeEtcd:
+  enabled: false
+kubeProxy:
+  enabled: false
+coreDns:
+  enabled: true
+kubelet:
+  enabled: true
+  serviceMonitor:
+    cAdvisor: true
+    probes: true

@@ -1,0 +1,13 @@
+{
+  "date": "2026-10-08",
+  "total_usd": 6e-06,
+  "total_micro_usd": 6,
+  "charges": [
+    {
+      "t": "2026-10-08T12:09:43.600754+00:00",
+      "incident_id": "llm-check-20261008T120943Z",
+      "usd": 6e-06,
+      "micro_usd": 6
+    }
+  ]
+}

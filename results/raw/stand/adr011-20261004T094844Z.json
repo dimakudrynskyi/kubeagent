@@ -1,0 +1,38 @@
+[
+  {
+    "scenario": "bad_deploy-productcatalogservice",
+    "run_id": "adr011-20261004T092652Z",
+    "revision_before": 2,
+    "revision_after": 3,
+    "frontend_p99_base_ms": 99.01999999999998,
+    "frontend_p99_during_ms": 9918.181818181818,
+    "frontend_error_during": 0.0,
+    "pods_ready": true,
+    "slo_breached": true,
+    "recovered_after_cleanup_s": null
+  },
+  {
+    "scenario": "bad_deploy-frontend",
+    "run_id": "adr011-20261004T093401Z",
+    "revision_before": 2,
+    "revision_after": 3,
+    "frontend_p99_base_ms": 99.01999999999998,
+    "frontend_p99_during_ms": 3686.000000000007,
+    "frontend_error_during": 0.5252281545246295,
+    "pods_ready": true,
+    "slo_breached": true,
+    "recovered_after_cleanup_s": null
+  },
+  {
+    "scenario": "bad_deploy-checkoutservice",
+    "run_id": "adr011-20261004T094132Z",
+    "revision_before": 2,
+    "revision_after": 3,
+    "frontend_p99_base_ms": 99.01999999999998,
+    "frontend_p99_during_ms": 9909.868421052632,
+    "frontend_error_during": 0.025438861536565122,
+    "pods_ready": true,
+    "slo_breached": true,
+    "recovered_after_cleanup_s": null
+  }
+]

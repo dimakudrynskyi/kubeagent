@@ -1,0 +1,13 @@
+{
+  "id": "msg_fixture_structured",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-sonnet-5-5",
+  "content": [
+    {"type": "thinking", "thinking": "", "signature": "EqQBCkYIBxgCKkDfixture-signature-2"},
+    {"type": "text", "text": "{\"target\": \"cartservice\", \"fault_hypothesis\": \"cpu_saturation\", \"action\": \"scale_up\", \"params\": {\"delta\": 1, \"rps\": null, \"to_revision\": null}, \"evidence\": [\"#1 pods restarted\", \"#2 p99 410 ms vs 30 ms\"], \"confidence\": 0.8, \"abstain\": false}"}
+  ],
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "usage": {"input_tokens": 1020, "output_tokens": 90, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0}
+}

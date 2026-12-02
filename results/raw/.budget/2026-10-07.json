@@ -1,0 +1,433 @@
+{
+  "date": "2026-10-07",
+  "total_usd": 0.414163,
+  "total_micro_usd": 414163,
+  "charges": [
+    {
+      "t": "2026-10-07T08:00:16.855034+00:00",
+      "incident_id": "20261007T075637Z-mem_stress-cartservice-b-claude-01",
+      "usd": 0.01742,
+      "micro_usd": 17420
+    },
+    {
+      "t": "2026-10-07T08:00:18.960046+00:00",
+      "incident_id": "20261007T075637Z-mem_stress-cartservice-b-claude-01",
+      "usd": -0.005066,
+      "micro_usd": -5066
+    },
+    {
+      "t": "2026-10-07T08:00:20.088691+00:00",
+      "incident_id": "20261007T075637Z-mem_stress-cartservice-b-claude-01",
+      "usd": 0.022378,
+      "micro_usd": 22378
+    },
+    {
+      "t": "2026-10-07T08:00:21.778437+00:00",
+      "incident_id": "20261007T075637Z-mem_stress-cartservice-b-claude-01",
+      "usd": -0.007862,
+      "micro_usd": -7862
+    },
+    {
+      "t": "2026-10-07T08:00:21.780386+00:00",
+      "incident_id": "20261007T075637Z-mem_stress-cartservice-b-claude-01",
+      "usd": 0.023648,
+      "micro_usd": 23648
+    },
+    {
+      "t": "2026-10-07T08:00:26.286482+00:00",
+      "incident_id": "20261007T075637Z-mem_stress-cartservice-b-claude-01",
+      "usd": -0.005752,
+      "micro_usd": -5752
+    },
+    {
+      "t": "2026-10-07T08:18:59.821183+00:00",
+      "incident_id": "20261007T081016Z-cpu_stress-cartservice-full-claude-01",
+      "usd": 0.017432,
+      "micro_usd": 17432
+    },
+    {
+      "t": "2026-10-07T08:19:02.006605+00:00",
+      "incident_id": "20261007T081016Z-cpu_stress-cartservice-full-claude-01",
+      "usd": -0.005032,
+      "micro_usd": -5032
+    },
+    {
+      "t": "2026-10-07T08:19:03.172649+00:00",
+      "incident_id": "20261007T081016Z-cpu_stress-cartservice-full-claude-01",
+      "usd": 0.022538,
+      "micro_usd": 22538
+    },
+    {
+      "t": "2026-10-07T08:19:04.614797+00:00",
+      "incident_id": "20261007T081016Z-cpu_stress-cartservice-full-claude-01",
+      "usd": -0.007892,
+      "micro_usd": -7892
+    },
+    {
+      "t": "2026-10-07T08:19:05.708270+00:00",
+      "incident_id": "20261007T081016Z-cpu_stress-cartservice-full-claude-01",
+      "usd": 0.024372,
+      "micro_usd": 24372
+    },
+    {
+      "t": "2026-10-07T08:19:08.438260+00:00",
+      "incident_id": "20261007T081016Z-cpu_stress-cartservice-full-claude-01",
+      "usd": -0.006898,
+      "micro_usd": -6898
+    },
+    {
+      "t": "2026-10-07T08:19:08.440516+00:00",
+      "incident_id": "20261007T081016Z-cpu_stress-cartservice-full-claude-01",
+      "usd": 0.02547,
+      "micro_usd": 25470
+    },
+    {
+      "t": "2026-10-07T08:19:15.117368+00:00",
+      "incident_id": "20261007T081016Z-cpu_stress-cartservice-full-claude-01",
+      "usd": -0.005932,
+      "micro_usd": -5932
+    },
+    {
+      "t": "2026-10-07T08:27:47.317163+00:00",
+      "incident_id": "20261007T081016Z-cpu_stress-cartservice-full-claude-01",
+      "usd": 0.029902,
+      "micro_usd": 29902
+    },
+    {
+      "t": "2026-10-07T08:27:50.713154+00:00",
+      "incident_id": "20261007T081016Z-cpu_stress-cartservice-full-claude-01",
+      "usd": -0.008632,
+      "micro_usd": -8632
+    },
+    {
+      "t": "2026-10-07T08:27:51.755789+00:00",
+      "incident_id": "20261007T081016Z-cpu_stress-cartservice-full-claude-01",
+      "usd": 0.030502,
+      "micro_usd": 30502
+    },
+    {
+      "t": "2026-10-07T08:27:54.131242+00:00",
+      "incident_id": "20261007T081016Z-cpu_stress-cartservice-full-claude-01",
+      "usd": -0.007942,
+      "micro_usd": -7942
+    },
+    {
+      "t": "2026-10-07T08:27:54.135824+00:00",
+      "incident_id": "20261007T081016Z-cpu_stress-cartservice-full-claude-01",
+      "usd": 0.031348,
+      "micro_usd": 31348
+    },
+    {
+      "t": "2026-10-07T08:27:57.827355+00:00",
+      "incident_id": "20261007T081016Z-cpu_stress-cartservice-full-claude-01",
+      "usd": -0.005792,
+      "micro_usd": -5792
+    },
+    {
+      "t": "2026-10-07T08:34:27.124948+00:00",
+      "incident_id": "20261007T081016Z-cpu_stress-cartservice-full-claude-01",
+      "usd": 0.035508,
+      "micro_usd": 35508
+    },
+    {
+      "t": "2026-10-07T08:34:30.448803+00:00",
+      "incident_id": "20261007T081016Z-cpu_stress-cartservice-full-claude-01",
+      "usd": -0.009228,
+      "micro_usd": -9228
+    },
+    {
+      "t": "2026-10-07T08:34:31.286178+00:00",
+      "incident_id": "20261007T081016Z-cpu_stress-cartservice-full-claude-01",
+      "usd": 0.03581,
+      "micro_usd": 35810
+    },
+    {
+      "t": "2026-10-07T08:34:34.482218+00:00",
+      "incident_id": "20261007T081016Z-cpu_stress-cartservice-full-claude-01",
+      "usd": -0.006688,
+      "micro_usd": -6688
+    },
+    {
+      "t": "2026-10-07T08:34:34.486297+00:00",
+      "incident_id": "20261007T081016Z-cpu_stress-cartservice-full-claude-01",
+      "usd": 0.036902,
+      "micro_usd": 36902
+    },
+    {
+      "t": "2026-10-07T08:34:38.137471+00:00",
+      "incident_id": "20261007T081016Z-cpu_stress-cartservice-full-claude-01",
+      "usd": -0.005482,
+      "micro_usd": -5482
+    },
+    {
+      "t": "2026-10-07T08:45:17.255032+00:00",
+      "incident_id": "20261007T083808Z-net_delay-productcatalogservice-full-claude-01",
+      "usd": 0.017334,
+      "micro_usd": 17334
+    },
+    {
+      "t": "2026-10-07T08:45:19.815077+00:00",
+      "incident_id": "20261007T083808Z-net_delay-productcatalogservice-full-claude-01",
+      "usd": -0.00414,
+      "micro_usd": -4140
+    },
+    {
+      "t": "2026-10-07T08:45:21.362262+00:00",
+      "incident_id": "20261007T083808Z-net_delay-productcatalogservice-full-claude-01",
+      "usd": 0.022872,
+      "micro_usd": 22872
+    },
+    {
+      "t": "2026-10-07T08:45:23.362661+00:00",
+      "incident_id": "20261007T083808Z-net_delay-productcatalogservice-full-claude-01",
+      "usd": -0.007016,
+      "micro_usd": -7016
+    },
+    {
+      "t": "2026-10-07T08:45:23.367047+00:00",
+      "incident_id": "20261007T083808Z-net_delay-productcatalogservice-full-claude-01",
+      "usd": 0.024628,
+      "micro_usd": 24628
+    },
+    {
+      "t": "2026-10-07T08:45:26.427962+00:00",
+      "incident_id": "20261007T083808Z-net_delay-productcatalogservice-full-claude-01",
+      "usd": -0.005722,
+      "micro_usd": -5722
+    },
+    {
+      "t": "2026-10-07T09:47:27.664232+00:00",
+      "incident_id": "llm-check-20261007T094727Z",
+      "usd": 4.5e-05,
+      "micro_usd": 45
+    },
+    {
+      "t": "2026-10-07T10:20:16.272610+00:00",
+      "incident_id": "20261007T101748Z-cpu_stress-cartservice-full-claude-haiku-01",
+      "usd": 0.009629,
+      "micro_usd": 9629
+    },
+    {
+      "t": "2026-10-07T10:20:19.020590+00:00",
+      "incident_id": "20261007T101748Z-cpu_stress-cartservice-full-claude-haiku-01",
+      "usd": -0.002897,
+      "micro_usd": -2897
+    },
+    {
+      "t": "2026-10-07T10:20:21.916864+00:00",
+      "incident_id": "20261007T101748Z-cpu_stress-cartservice-full-claude-haiku-01",
+      "usd": 0.006592,
+      "micro_usd": 6592
+    },
+    {
+      "t": "2026-10-07T10:20:25.113609+00:00",
+      "incident_id": "20261007T101748Z-cpu_stress-cartservice-full-claude-haiku-01",
+      "usd": -0.002832,
+      "micro_usd": -2832
+    },
+    {
+      "t": "2026-10-07T10:20:25.808277+00:00",
+      "incident_id": "20261007T101748Z-cpu_stress-cartservice-full-claude-haiku-01",
+      "usd": 0.00757,
+      "micro_usd": 7570
+    },
+    {
+      "t": "2026-10-07T10:20:33.268262+00:00",
+      "incident_id": "20261007T101748Z-cpu_stress-cartservice-full-claude-haiku-01",
+      "usd": -0.001664,
+      "micro_usd": -1664
+    },
+    {
+      "t": "2026-10-07T10:20:33.273404+00:00",
+      "incident_id": "20261007T101748Z-cpu_stress-cartservice-full-claude-haiku-01",
+      "usd": 0.015776,
+      "micro_usd": 15776
+    },
+    {
+      "t": "2026-10-07T10:20:37.986877+00:00",
+      "incident_id": "20261007T101748Z-cpu_stress-cartservice-full-claude-haiku-01",
+      "usd": -0.005305,
+      "micro_usd": -5305
+    },
+    {
+      "t": "2026-10-07T10:29:11.324283+00:00",
+      "incident_id": "20261007T101748Z-cpu_stress-cartservice-full-claude-haiku-01",
+      "usd": 0.018121,
+      "micro_usd": 18121
+    },
+    {
+      "t": "2026-10-07T10:29:14.544729+00:00",
+      "incident_id": "20261007T101748Z-cpu_stress-cartservice-full-claude-haiku-01",
+      "usd": -0.004127,
+      "micro_usd": -4127
+    },
+    {
+      "t": "2026-10-07T10:29:16.217015+00:00",
+      "incident_id": "20261007T101748Z-cpu_stress-cartservice-full-claude-haiku-01",
+      "usd": 0.008392,
+      "micro_usd": 8392
+    },
+    {
+      "t": "2026-10-07T10:29:21.351773+00:00",
+      "incident_id": "20261007T101748Z-cpu_stress-cartservice-full-claude-haiku-01",
+      "usd": -0.002394,
+      "micro_usd": -2394
+    },
+    {
+      "t": "2026-10-07T10:29:21.474923+00:00",
+      "incident_id": "20261007T101748Z-cpu_stress-cartservice-full-claude-haiku-01",
+      "usd": 0.006773,
+      "micro_usd": 6773
+    },
+    {
+      "t": "2026-10-07T10:29:26.873949+00:00",
+      "incident_id": "20261007T101748Z-cpu_stress-cartservice-full-claude-haiku-01",
+      "usd": -0.003128,
+      "micro_usd": -3128
+    },
+    {
+      "t": "2026-10-07T10:29:26.879858+00:00",
+      "incident_id": "20261007T101748Z-cpu_stress-cartservice-full-claude-haiku-01",
+      "usd": 0.021871,
+      "micro_usd": 21871
+    },
+    {
+      "t": "2026-10-07T10:29:31.210649+00:00",
+      "incident_id": "20261007T101748Z-cpu_stress-cartservice-full-claude-haiku-01",
+      "usd": -0.006504,
+      "micro_usd": -6504
+    },
+    {
+      "t": "2026-10-07T11:12:02.201359+00:00",
+      "incident_id": "20261007T110706Z-cpu_stress-cartservice-full-gemini-01",
+      "usd": 0.0,
+      "micro_usd": 0
+    },
+    {
+      "t": "2026-10-07T11:12:14.312738+00:00",
+      "incident_id": "20261007T110706Z-cpu_stress-cartservice-full-gemini-01",
+      "usd": 0.0,
+      "micro_usd": 0
+    },
+    {
+      "t": "2026-10-07T11:12:24.362157+00:00",
+      "incident_id": "20261007T110706Z-cpu_stress-cartservice-full-gemini-01",
+      "usd": 0.0,
+      "micro_usd": 0
+    },
+    {
+      "t": "2026-10-07T11:12:42.207829+00:00",
+      "incident_id": "20261007T110706Z-cpu_stress-cartservice-full-gemini-01",
+      "usd": 0.0,
+      "micro_usd": 0
+    },
+    {
+      "t": "2026-10-07T11:21:27.988384+00:00",
+      "incident_id": "20261007T110706Z-cpu_stress-cartservice-full-gemini-01",
+      "usd": 0.0,
+      "micro_usd": 0
+    },
+    {
+      "t": "2026-10-07T11:54:04.458098+00:00",
+      "incident_id": "llm-check-20261007T115404Z",
+      "usd": 1.9e-05,
+      "micro_usd": 19
+    },
+    {
+      "t": "2026-10-07T11:54:16.500903+00:00",
+      "incident_id": "llm-check-20261007T115416Z",
+      "usd": 0.000322,
+      "micro_usd": 322
+    },
+    {
+      "t": "2026-10-07T11:54:53.760565+00:00",
+      "incident_id": "llm-check-20261007T115453Z",
+      "usd": 0.000338,
+      "micro_usd": 338
+    },
+    {
+      "t": "2026-10-07T12:02:23.107670+00:00",
+      "incident_id": "20261007T115729Z-cpu_stress-cartservice-full-gemini-01",
+      "usd": 0.006518,
+      "micro_usd": 6518
+    },
+    {
+      "t": "2026-10-07T12:03:47.849920+00:00",
+      "incident_id": "20261007T115729Z-cpu_stress-cartservice-full-gemini-01",
+      "usd": -0.003481,
+      "micro_usd": -3481
+    },
+    {
+      "t": "2026-10-07T12:03:49.317177+00:00",
+      "incident_id": "20261007T115729Z-cpu_stress-cartservice-full-gemini-01",
+      "usd": 0.007796,
+      "micro_usd": 7796
+    },
+    {
+      "t": "2026-10-07T12:03:51.936474+00:00",
+      "incident_id": "20261007T115729Z-cpu_stress-cartservice-full-gemini-01",
+      "usd": -0.003173,
+      "micro_usd": -3173
+    },
+    {
+      "t": "2026-10-07T12:03:51.939369+00:00",
+      "incident_id": "20261007T115729Z-cpu_stress-cartservice-full-gemini-01",
+      "usd": 0.008344,
+      "micro_usd": 8344
+    },
+    {
+      "t": "2026-10-07T12:04:50.658452+00:00",
+      "incident_id": "20261007T115729Z-cpu_stress-cartservice-full-gemini-01",
+      "usd": -0.003074,
+      "micro_usd": -3074
+    },
+    {
+      "t": "2026-10-07T12:13:23.680979+00:00",
+      "incident_id": "20261007T115729Z-cpu_stress-cartservice-full-gemini-01",
+      "usd": 0.009121,
+      "micro_usd": 9121
+    },
+    {
+      "t": "2026-10-07T12:13:34.789657+00:00",
+      "incident_id": "20261007T115729Z-cpu_stress-cartservice-full-gemini-01",
+      "usd": -0.003195,
+      "micro_usd": -3195
+    },
+    {
+      "t": "2026-10-07T12:13:36.303876+00:00",
+      "incident_id": "20261007T115729Z-cpu_stress-cartservice-full-gemini-01",
+      "usd": 0.010424,
+      "micro_usd": 10424
+    },
+    {
+      "t": "2026-10-07T12:13:39.810797+00:00",
+      "incident_id": "20261007T115729Z-cpu_stress-cartservice-full-gemini-01",
+      "usd": -0.002642,
+      "micro_usd": -2642
+    },
+    {
+      "t": "2026-10-07T12:13:39.955856+00:00",
+      "incident_id": "20261007T115729Z-cpu_stress-cartservice-full-gemini-01",
+      "usd": 0.011566,
+      "micro_usd": 11566
+    },
+    {
+      "t": "2026-10-07T12:13:55.488715+00:00",
+      "incident_id": "20261007T115729Z-cpu_stress-cartservice-full-gemini-01",
+      "usd": -0.003626,
+      "micro_usd": -3626
+    },
+    {
+      "t": "2026-10-07T12:13:55.493981+00:00",
+      "incident_id": "20261007T115729Z-cpu_stress-cartservice-full-gemini-01",
+      "usd": 0.011662,
+      "micro_usd": 11662
+    },
+    {
+      "t": "2026-10-07T12:16:36.043527+00:00",
+      "incident_id": "20261007T115729Z-cpu_stress-cartservice-full-gemini-01",
+      "usd": -0.011662,
+      "micro_usd": -11662
+    }
+  ]
+}

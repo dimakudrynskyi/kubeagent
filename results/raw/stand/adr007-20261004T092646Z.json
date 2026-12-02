@@ -1,0 +1,53 @@
+{
+  "target": "cartservice",
+  "run_id": "adr007-20261004T092407Z",
+  "t": "2026-10-04T09:24:07.712710+00:00",
+  "cpu_before": 0.7386981544897562,
+  "cpu_during": 0.9198403754358171,
+  "records_before_restart": [
+    {
+      "events": [
+        {
+          "operation": "Apply",
+          "timestamp": "2026-10-04T09:24:09Z",
+          "type": "Succeeded"
+        }
+      ],
+      "id": "boutique/cartservice-9d7d74676-wl4hr/server",
+      "injectedCount": 1,
+      "phase": "Injected",
+      "recoveredCount": 0,
+      "selectorKey": "."
+    }
+  ],
+  "pods_before_restart": [
+    "cartservice-9d7d74676-wl4hr"
+  ],
+  "pods_after_restart": [
+    "cartservice-9d7d74676-n4r8b"
+  ],
+  "cpu_after_restart": 0.12500798894029166,
+  "records_after_restart": [
+    {
+      "events": [
+        {
+          "operation": "Apply",
+          "timestamp": "2026-10-04T09:24:09Z",
+          "type": "Succeeded"
+        }
+      ],
+      "id": "boutique/cartservice-9d7d74676-wl4hr/server",
+      "injectedCount": 1,
+      "phase": "Injected",
+      "recoveredCount": 0,
+      "selectorKey": "."
+    }
+  ],
+  "conditions_after_restart": {
+    "Selected": "True",
+    "AllInjected": "True",
+    "AllRecovered": "False",
+    "Paused": "False"
+  },
+  "persisted_after_restart": false
+}

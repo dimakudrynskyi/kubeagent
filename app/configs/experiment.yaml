@@ -1,0 +1,31 @@
+# Experiment-level parameters (EXPERIMENT_PROTOCOL.md). Snapshotted into every run record.
+load:
+  generator: locust
+  users: 20          # must equal USERS in infra/manifests/boutique/overlay/load-patch.yaml
+  rate: 2
+baseline_minutes: 5          # healthy window measured right before injection
+baseline_reuse_minutes: 15   # reuse a fresh baseline instead of re-measuring
+# Plausibility of a measured baseline (smoke2 06.10.2026: 8315 ms from a window overlapping the previous
+# verification tail; smoke3 07.10.2026 run d: 70 ms from a window with 60-76 ms bumps). frontend p99 must be
+# <= min(baseline_frontend_max_factor x latest detector-calibration baseline_p99_ms, baseline_frontend_p99_max_ms)
+# (ADR-027: 2 x 28.5 = 57 ms today); otherwise the baseline is re-measured (6 attempts, 60 s apart), then the
+# run halts. Without a calibration file the absolute cap alone applies.
+baseline_frontend_max_factor: 2.0
+baseline_frontend_p99_max_ms: 200
+observe_seconds: 60          # configuration (a) only: keep the fault active this long after ranking
+t_max_incident_seconds: 1800 # from t_inject: the brain's deadline_at (MTTR right-censored here; was 600, 1200; ADR-025)
+remediation_timeout_seconds: 1800  # the brain's own cap on one remediation; = T_max, so deadline_at (from t_inject) always governs (ADR-025)
+# Stage 3 matrix (EXPERIMENT_PROTOCOL.md §3-4): (a) and (g) are LLM-independent and run once per
+# (scenario, seq) with llm=null; (b), (v), (full) run once per LLM. From 2026-10-08 (Dmytro's decision,
+# $20 total API budget, ADR-003): claude-haiku (Claude Haiku 5.5) instead of claude (Sonnet 5.5);
+# ollama = qwen3:14b on the PC (ADR-002).
+configurations: [a, b, v, g, full]
+llms: [claude-haiku, gemini, ollama]
+runs_per_fault: 10            # matrix default (EXPERIMENT_PROTOCOL.md §4, decision 06.10.2026): 10 per fault type → 4/3/3 over targets
+mode: auto                   # (v) always dry-run; human-approve only through the brain HTTP service
+health:                      # cleanup: stand healthy after the rollout settle (frontend vs baseline)
+  checks: 5                  # consecutive healthy checks (was 3; ADR-027, smoke3 run c relapsed 25 s after 3)
+  interval_seconds: 20
+  timeout_seconds: 600        # was 300; ADR-027: smoke4 run (a) first healthy check at 266 s after a crash-looping rollout
+  p99_factor: 1.2
+  error_rate: 0.01

@@ -1,0 +1,36 @@
+# Local / secrets
+.env
+*.kubeconfig
+kubeconfig*
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+dist/
+.terraform/
+*.tfstate
+*.tfstate.backup
+.DS_Store
+# Large media and source PDFs stay outside git
+*.mov
+*.pdf
+*.doc
+*.docx
+# Infra local state and credentials
+app/infra/kubeconfigs/*.kubeconfig
+app/infra/terraform/**/terraform.tfvars
+app/infra/terraform/**/*.tfstate*
+app/infra/terraform/**/.terraform/
+*.htpasswd
+# runner: active-fault state (operational, not results)
+results/raw/.active/
+app/web/staticfiles/*
+!app/web/staticfiles/.gitkeep
+app/web/dev.sqlite3
+app/.runner-logs/
+# actuator-dev local state (sqlite)
+app/.dev/
+# runner: code version stamp written by remote-runner.sh sync
+app/.git-commit
+# runner: server-side mutable state mirrored by remote-runner.sh pull
+results/raw/.server-state/

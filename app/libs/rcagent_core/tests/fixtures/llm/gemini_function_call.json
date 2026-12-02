@@ -1,0 +1,17 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {"text": "Checking pods of cartservice."},
+          {"functionCall": {"name": "get_pod_status", "args": {"service": "cartservice"}}, "thoughtSignature": "Zml4dHVyZS1zaWduYXR1cmU="}
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {"promptTokenCount": 700, "candidatesTokenCount": 25, "thoughtsTokenCount": 40, "totalTokenCount": 765},
+  "modelVersion": "gemini-3.8-flash"
+}

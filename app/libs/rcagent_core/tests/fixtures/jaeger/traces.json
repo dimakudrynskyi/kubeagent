@@ -1,0 +1,348 @@
+{
+ "result": {
+  "resourceSpans": [
+   {
+    "resource": {
+     "attributes": [
+      {
+       "key": "service.name",
+       "value": {
+        "stringValue": "frontend"
+       }
+      }
+     ]
+    },
+    "scopeSpans": [
+     {
+      "scope": {
+       "name": "otel"
+      },
+      "spans": [
+       {
+        "traceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "spanId": "a1",
+        "name": "GET /cart",
+        "kind": 2,
+        "startTimeUnixNano": "1792497600000000000",
+        "endTimeUnixNano": "1792497600300000000",
+        "attributes": [
+         {
+          "key": "http.response.status_code",
+          "value": {
+           "intValue": "500"
+          }
+         }
+        ],
+        "status": {
+         "code": "STATUS_CODE_ERROR"
+        }
+       },
+       {
+        "traceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "spanId": "a2",
+        "name": "hipstershop.CurrencyService/GetSupportedCurrencies",
+        "kind": 3,
+        "startTimeUnixNano": "1792497600002000000",
+        "endTimeUnixNano": "1792497600006000000",
+        "attributes": [],
+        "status": {},
+        "parentSpanId": "a1"
+       },
+       {
+        "traceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "spanId": "a3",
+        "name": "hipstershop.CartService/GetCart",
+        "kind": 3,
+        "startTimeUnixNano": "1792497600010000000",
+        "endTimeUnixNano": "1792497600290000000",
+        "attributes": [
+         {
+          "key": "rpc.service",
+          "value": {
+           "stringValue": "hipstershop.CartService"
+          }
+         },
+         {
+          "key": "rpc.grpc.status_code",
+          "value": {
+           "intValue": "14"
+          }
+         }
+        ],
+        "status": {
+         "code": "STATUS_CODE_ERROR",
+         "message": "connection error: desc = \"transport: Error while dialing: dial tcp 10.42.0.17:7070: connect: connection refused\""
+        },
+        "parentSpanId": "a1"
+       },
+       {
+        "traceId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "spanId": "b1",
+        "name": "GET /product/OLJCESPC7Z",
+        "kind": 2,
+        "startTimeUnixNano": "1792497600000000000",
+        "endTimeUnixNano": "1792497600080000000",
+        "attributes": [
+         {
+          "key": "http.response.status_code",
+          "value": {
+           "intValue": "200"
+          }
+         }
+        ],
+        "status": {}
+       },
+       {
+        "traceId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "spanId": "b2",
+        "name": "hipstershop.ProductCatalogService/GetProduct",
+        "kind": 3,
+        "startTimeUnixNano": "1792497600002000000",
+        "endTimeUnixNano": "1792497600070000000",
+        "attributes": [],
+        "status": {},
+        "parentSpanId": "b1"
+       },
+       {
+        "traceId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "spanId": "b3",
+        "name": "hipstershop.CartService/GetCart",
+        "kind": 3,
+        "startTimeUnixNano": "1792497600071000000",
+        "endTimeUnixNano": "1792497600079000000",
+        "attributes": [
+         {
+          "key": "rpc.service",
+          "value": {
+           "stringValue": "hipstershop.CartService"
+          }
+         }
+        ],
+        "status": {},
+        "parentSpanId": "b1"
+       },
+       {
+        "traceId": "cccccccccccccccccccccccccccccccc",
+        "spanId": "c1",
+        "name": "POST /cart/checkout",
+        "kind": 2,
+        "startTimeUnixNano": "1792497600000000000",
+        "endTimeUnixNano": "1792497600500000000",
+        "attributes": [
+         {
+          "key": "http.response.status_code",
+          "value": {
+           "intValue": "500"
+          }
+         }
+        ],
+        "status": {
+         "code": "STATUS_CODE_ERROR"
+        }
+       },
+       {
+        "traceId": "cccccccccccccccccccccccccccccccc",
+        "spanId": "c2",
+        "name": "hipstershop.CheckoutService/PlaceOrder",
+        "kind": 3,
+        "startTimeUnixNano": "1792497600005000000",
+        "endTimeUnixNano": "1792497600495000000",
+        "attributes": [],
+        "status": {
+         "code": "STATUS_CODE_ERROR",
+         "message": "failed to charge card"
+        },
+        "parentSpanId": "c1"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "resource": {
+     "attributes": [
+      {
+       "key": "service.name",
+       "value": {
+        "stringValue": "currencyservice"
+       }
+      }
+     ]
+    },
+    "scopeSpans": [
+     {
+      "scope": {
+       "name": "otel"
+      },
+      "spans": [
+       {
+        "traceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "spanId": "a4",
+        "name": "hipstershop.CurrencyService/GetSupportedCurrencies",
+        "kind": 2,
+        "startTimeUnixNano": "1792497600003000000",
+        "endTimeUnixNano": "1792497600005000000",
+        "attributes": [],
+        "status": {},
+        "parentSpanId": "a2"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "resource": {
+     "attributes": [
+      {
+       "key": "service.name",
+       "value": {
+        "stringValue": "productcatalogservice"
+       }
+      }
+     ]
+    },
+    "scopeSpans": [
+     {
+      "scope": {
+       "name": "otel"
+      },
+      "spans": [
+       {
+        "traceId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "spanId": "b4",
+        "name": "hipstershop.ProductCatalogService/GetProduct",
+        "kind": 2,
+        "startTimeUnixNano": "1792497600003000000",
+        "endTimeUnixNano": "1792497600069000000",
+        "attributes": [],
+        "status": {},
+        "parentSpanId": "b2"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "resource": {
+     "attributes": [
+      {
+       "key": "service.name",
+       "value": {
+        "stringValue": "checkoutservice"
+       }
+      }
+     ]
+    },
+    "scopeSpans": [
+     {
+      "scope": {
+       "name": "otel"
+      },
+      "spans": [
+       {
+        "traceId": "cccccccccccccccccccccccccccccccc",
+        "spanId": "c3",
+        "name": "hipstershop.CheckoutService/PlaceOrder",
+        "kind": 2,
+        "startTimeUnixNano": "1792497600010000000",
+        "endTimeUnixNano": "1792497600490000000",
+        "attributes": [
+         {
+          "key": "rpc.grpc.status_code",
+          "value": {
+           "intValue": "13"
+          }
+         }
+        ],
+        "status": {
+         "code": "STATUS_CODE_ERROR",
+         "message": "failed to charge card"
+        },
+        "parentSpanId": "c2"
+       },
+       {
+        "traceId": "cccccccccccccccccccccccccccccccc",
+        "spanId": "c4",
+        "name": "hipstershop.PaymentService/Charge",
+        "kind": 3,
+        "startTimeUnixNano": "1792497600020000000",
+        "endTimeUnixNano": "1792497600480000000",
+        "attributes": [],
+        "status": {
+         "code": "STATUS_CODE_ERROR",
+         "message": "invalid card"
+        },
+        "parentSpanId": "c3"
+       },
+       {
+        "traceId": "cccccccccccccccccccccccccccccccc",
+        "spanId": "c5",
+        "name": "hipstershop.CartService/GetCart",
+        "kind": 3,
+        "startTimeUnixNano": "1792497600012000000",
+        "endTimeUnixNano": "1792497600018000000",
+        "attributes": [
+         {
+          "key": "rpc.service",
+          "value": {
+           "stringValue": "hipstershop.CartService"
+          }
+         }
+        ],
+        "status": {},
+        "parentSpanId": "c3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "resource": {
+     "attributes": [
+      {
+       "key": "service.name",
+       "value": {
+        "stringValue": "paymentservice"
+       }
+      }
+     ]
+    },
+    "scopeSpans": [
+     {
+      "scope": {
+       "name": "otel"
+      },
+      "spans": [
+       {
+        "traceId": "cccccccccccccccccccccccccccccccc",
+        "spanId": "c6",
+        "name": "hipstershop.PaymentService/Charge",
+        "kind": 2,
+        "startTimeUnixNano": "1792497600021000000",
+        "endTimeUnixNano": "1792497600479000000",
+        "attributes": [],
+        "status": {
+         "code": "STATUS_CODE_ERROR"
+        },
+        "parentSpanId": "c4",
+        "events": [
+         {
+          "name": "exception",
+          "attributes": [
+           {
+            "key": "exception.message",
+            "value": {
+             "stringValue": "Credit card info is invalid"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,37 @@
+# Fault scenarios of the experiment (EXPERIMENT_PROTOCOL.md §2). Parameters are the starting
+# values; Stage 4 calibration may change them — every change is recorded in git and in run records.
+targets: [productcatalogservice, cartservice, checkoutservice]
+
+faults:
+  cpu_stress:
+    kind: StressChaos
+    mode: one
+    stressors:
+      cpu: {workers: 1, load: 100}
+  mem_stress:
+    kind: StressChaos
+    mode: one
+    stressors:
+      # fraction of the container memory limit; converted to an absolute size at injection time.
+      # Observed 04.10: 0.8 → working set 9 → 113 MiB of 128 MiB, no OOM, no symptom; 0.95 with
+      # oomScoreAdj=-1000 → 131 MB total, still under the 134 MB limit, no symptom. The stress must
+      # exhaust the whole limit so the cgroup OOM killer fires; oomScoreAdj=-1000 protects the stress
+      # worker so the application container is the one killed → restart loop → user-visible errors
+      # (a memory leak that ends in OOM).
+      # 1.0 of the limit OOM-killed the container only after ~4 min of reclaim thrashing (05.10, run
+      # 20261005T075011Z): detection then lands past t_max_detect. 1.2 exceeds the limit outright → OOM in
+      # seconds; the fault keeper re-injects after every restart (CrashLoop with growing back-off).
+      memory: {workers: 1, size_fraction_of_limit: 1.2, oomScoreAdj: -1000}
+  net_delay:
+    kind: NetworkChaos
+    mode: one
+    action: delay
+    direction: to
+    delay: {latency: "500ms", jitter: "100ms", correlation: "25"}
+  bad_deploy:
+    kind: DeploymentEnvPatch
+    # bad_deploy has its own targets: a misconfiguration that passes readiness but breaks requests
+    targets:
+      productcatalogservice: {env: {EXTRA_LATENCY: "800ms"}}
+      frontend: {env: {PRODUCT_CATALOG_SERVICE_ADDR: "productcatalogservice-broken:3550"}}
+      checkoutservice: {env: {CART_SERVICE_ADDR: "cartservice-broken:7070"}}

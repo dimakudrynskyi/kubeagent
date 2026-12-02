@@ -1,0 +1,73 @@
+# Envoy edge proxy in front of `frontend` (the `shop` Ingress routes here). Implements the typed
+# action `traffic_limit`: Envoy does not hot-reload this file — the container substitutes the key
+# `rate_limit_rps` into envoy.yaml at start, so the actuator patches the key and rollout-restarts
+# Deployment `frontend-proxy`; the undo restores the previous value and restarts again.
+# Rate-limited requests get HTTP 429 and are counted separately from 5xx in SLO checks (ADR-005).
+# The admin listener (stats, /stats/prometheus) listens on 0.0.0.0:9901 so Prometheus can scrape it
+# (PodMonitor `frontend-proxy`); it is unauthenticated, so it is never published through a Service or
+# Ingress and the NetworkPolicy `frontend-proxy` admits port 9901 only from the Prometheus pods.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: frontend-proxy-config
+  namespace: boutique
+  labels:
+    app: frontend-proxy
+data:
+  # Unlimited by default: 100000 requests/s bucket.
+  rate_limit_rps: "100000"
+  envoy.yaml: |
+    admin:
+      address:
+        socket_address: { address: 0.0.0.0, port_value: 9901 }
+    static_resources:
+      listeners:
+        - name: http
+          address:
+            socket_address: { address: 0.0.0.0, port_value: 8080 }
+          filter_chains:
+            - filters:
+                - name: envoy.filters.network.http_connection_manager
+                  typed_config:
+                    "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+                    stat_prefix: frontend
+                    codec_type: AUTO
+                    route_config:
+                      name: frontend
+                      virtual_hosts:
+                        - name: frontend
+                          domains: ["*"]
+                          routes:
+                            - match: { prefix: "/" }
+                              route: { cluster: frontend, timeout: 30s }
+                    http_filters:
+                      - name: envoy.filters.http.local_ratelimit
+                        typed_config:
+                          "@type": type.googleapis.com/envoy.extensions.filters.http.local_ratelimit.v3.LocalRateLimit
+                          stat_prefix: http_local_rate_limiter
+                          token_bucket:
+                            max_tokens: ${RATE_LIMIT_RPS}
+                            tokens_per_fill: ${RATE_LIMIT_RPS}
+                            fill_interval: 1s
+                          filter_enabled:
+                            runtime_key: local_rate_limit_enabled
+                            default_value: { numerator: 100, denominator: HUNDRED }
+                          filter_enforced:
+                            runtime_key: local_rate_limit_enforced
+                            default_value: { numerator: 100, denominator: HUNDRED }
+                          status: { code: TooManyRequests }
+                      - name: envoy.filters.http.router
+                        typed_config:
+                          "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
+      clusters:
+        - name: frontend
+          type: STRICT_DNS
+          lb_policy: ROUND_ROBIN
+          connect_timeout: 5s
+          load_assignment:
+            cluster_name: frontend
+            endpoints:
+              - lb_endpoints:
+                  - endpoint:
+                      address:
+                        socket_address: { address: frontend.boutique.svc.cluster.local, port_value: 80 }

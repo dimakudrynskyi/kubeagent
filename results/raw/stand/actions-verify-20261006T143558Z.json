@@ -1,0 +1,349 @@
+{
+  "kind": "actions-verify",
+  "t_start": "2026-10-06T14:35:58.905810+00:00",
+  "incident_id": "verify-20261006T143558Z",
+  "actuator": "make actuator-dev (sqlite app/.dev/actuator.db, kubeconfig actuator-rw)",
+  "observer": "kubectl / kubernetes client with the admin kubeconfig (reads, exec printenv only)",
+  "params": {
+    "traffic_rps": 3,
+    "load_rps": 0.0,
+    "load_s": 90,
+    "shop_url": ""
+  },
+  "baseline": {
+    "deployments": {
+      "adservice": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice:v0.10.7"
+        ]
+      },
+      "cartservice": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice:v0.10.7"
+        ]
+      },
+      "checkoutservice": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice:v0.10.7"
+        ]
+      },
+      "currencyservice": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice:v0.10.7"
+        ]
+      },
+      "emailservice": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice:v0.10.7"
+        ]
+      },
+      "frontend": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend:v0.10.7"
+        ]
+      },
+      "frontend-proxy": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "envoyproxy/envoy:v1.39.1"
+        ]
+      },
+      "loadgenerator": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/loadgenerator:v0.10.7"
+        ]
+      },
+      "paymentservice": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/paymentservice:v0.10.7"
+        ]
+      },
+      "productcatalogservice": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7"
+        ]
+      },
+      "recommendationservice": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice:v0.10.7"
+        ]
+      },
+      "redis-cart": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "redis:alpine"
+        ]
+      },
+      "shippingservice": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/shippingservice:v0.10.7"
+        ]
+      }
+    },
+    "rate_limit_rps": "100000"
+  },
+  "steps": {
+    "traffic": {
+      "action_id": "a30f5210e6b3492696cbd5e984d04cec",
+      "http": 201,
+      "state": "done",
+      "error": null,
+      "before_matches_kubectl": true,
+      "rate_limit_before": "100000",
+      "proxy_env_before": "100000",
+      "configmap_after": "3",
+      "proxy_env_after": "3",
+      "proxy_pods_replaced": true,
+      "time_to_ready_s": 7.51,
+      "wall_s": 7.96,
+      "envoy_before_load": {
+        "rq_total": 498.44248888888893,
+        "rq_4xx": 43.41173333333334,
+        "rq_5xx": 0.0,
+        "rate_limited": 43.41173333333334,
+        "shed_rate_429_query": 0.08709476880693959,
+        "frontend_server_spans": 384.0,
+        "frontend_error_spans": 0.0
+      },
+      "load": {
+        "url": "/_healthz",
+        "target_rps": 0.0,
+        "seconds": 90,
+        "requests": 0,
+        "codes": {},
+        "share_429": null,
+        "share_5xx": null,
+        "proxy_not_ready_samples": 0,
+        "proxy_ready_samples_total": 45
+      },
+      "envoy_during_load": {
+        "rq_total": 573.8913523809524,
+        "rq_4xx": 234.96319999999997,
+        "rq_5xx": 0.0,
+        "rate_limited": 234.96319999999997,
+        "shed_rate_429_query": 0.4094210498645571,
+        "frontend_server_spans": 406.8571428571429,
+        "frontend_error_spans": 0.0
+      },
+      "shed_rate_429_series": [
+        {
+          "metric": {
+            "__name__": "envoy_http_local_rate_limit_rate_limited",
+            "container": "envoy",
+            "endpoint": "admin",
+            "envoy_local_http_ratelimit_prefix": "http_local_rate_limiter",
+            "instance": "10.42.1.189:9901",
+            "job": "boutique/frontend-proxy",
+            "namespace": "boutique",
+            "pod": "frontend-proxy-ff9974f76-z4xwf"
+          },
+          "value": "248"
+        }
+      ],
+      "rollback_http": 200,
+      "rollback_restored": true,
+      "rollback_error": null,
+      "configmap_after_rollback": "100000",
+      "proxy_env_after_rollback": "100000",
+      "proxy_ready_after_rollback": true,
+      "time_to_roll_back_s": 7.46,
+      "final_state": "rolled_back",
+      "state_equals_before": true,
+      "t_start": "2026-10-06T14:36:01.168895+00:00",
+      "t_end": "2026-10-06T14:38:25.716627+00:00"
+    }
+  },
+  "actuator_startup_s": 1.55,
+  "health": {
+    "status": "ok",
+    "db": true,
+    "dry_run_only": false,
+    "kill_switch": {
+      "enabled": false,
+      "reason": "verify_actions end",
+      "changed_at": "2026-10-06T14:34:30.980453Z",
+      "changed_by": "verify_actions",
+      "env_override": false
+    },
+    "open_actions": 0
+  },
+  "actions": [
+    {
+      "action_id": "a30f5210e6b3492696cbd5e984d04cec",
+      "incident_id": "verify-20261006T143558Z",
+      "seq": 1,
+      "action": "traffic_limit",
+      "target": "frontend",
+      "params": {
+        "rps": 3
+      },
+      "state": "rolled_back",
+      "before": {
+        "rate_limit_rps": "100000",
+        "proxy_restarted_at": "2026-10-06T14:34:57.205962+00:00",
+        "proxy_pods": [
+          "frontend-proxy-6b9d5b47bd-qrz5h"
+        ]
+      },
+      "after": {
+        "rate_limit_rps": "3",
+        "proxy_restarted_at": "2026-10-06T14:36:02.330961+00:00",
+        "proxy_pods": [
+          "frontend-proxy-ff9974f76-z4xwf"
+        ]
+      },
+      "undo": {
+        "op": "remove_limit",
+        "rate_limit_rps": "100000"
+      },
+      "t_requested": "2026-10-06T14:36:01.827103Z",
+      "t_before_recorded": "2026-10-06T14:36:02.273121Z",
+      "t_done": "2026-10-06T14:36:09.780459Z",
+      "error": null,
+      "dry_run": false,
+      "policy_check_seq": null,
+      "unsafe": []
+    }
+  ],
+  "kill_switch_final": {
+    "enabled": false,
+    "reason": "verify_actions end",
+    "changed_at": "2026-10-06T14:38:25.721882Z",
+    "changed_by": "verify_actions",
+    "env_override": false
+  },
+  "cleanup": {
+    "rolled_back": [],
+    "errors": [],
+    "kill_switch": {
+      "enabled": false,
+      "reason": "verify_actions cleanup",
+      "changed_at": "2026-10-06T14:38:25.733345Z",
+      "changed_by": "verify_actions",
+      "env_override": false
+    },
+    "actuator_stopped": true
+  },
+  "final": {
+    "deployments": {
+      "adservice": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice:v0.10.7"
+        ]
+      },
+      "cartservice": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice:v0.10.7"
+        ]
+      },
+      "checkoutservice": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice:v0.10.7"
+        ]
+      },
+      "currencyservice": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice:v0.10.7"
+        ]
+      },
+      "emailservice": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice:v0.10.7"
+        ]
+      },
+      "frontend": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend:v0.10.7"
+        ]
+      },
+      "frontend-proxy": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "envoyproxy/envoy:v1.39.1"
+        ]
+      },
+      "loadgenerator": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/loadgenerator:v0.10.7"
+        ]
+      },
+      "paymentservice": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/paymentservice:v0.10.7"
+        ]
+      },
+      "productcatalogservice": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7"
+        ]
+      },
+      "recommendationservice": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice:v0.10.7"
+        ]
+      },
+      "redis-cart": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "redis:alpine"
+        ]
+      },
+      "shippingservice": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/shippingservice:v0.10.7"
+        ]
+      }
+    },
+    "rate_limit_rps": "100000"
+  },
+  "t_end": "2026-10-06T14:38:26.449239+00:00",
+  "final_equals_baseline": true
+}

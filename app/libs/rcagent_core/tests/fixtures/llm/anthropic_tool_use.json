@@ -1,0 +1,14 @@
+{
+  "id": "msg_fixture_tool_use",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-sonnet-5-5",
+  "content": [
+    {"type": "thinking", "thinking": "", "signature": "EqQBCkYIBxgCKkDfixture-signature"},
+    {"type": "text", "text": "Checking pods of cartservice."},
+    {"type": "tool_use", "id": "toolu_01A", "name": "get_pod_status", "input": {"service": "cartservice"}}
+  ],
+  "stop_reason": "tool_use",
+  "stop_sequence": null,
+  "usage": {"input_tokens": 812, "output_tokens": 64, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0}
+}

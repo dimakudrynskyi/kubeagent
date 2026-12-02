@@ -1,0 +1,19 @@
+# Fixed workload for every run. USERS/RATE are the Locust user count and spawn rate.
+# Initial values; the calibrated values are recorded in configs/experiment.yaml and in each run record.
+# Since 06.10.2026 (ADR-005) the load enters through the Envoy edge proxy `frontend-proxy`, like the
+# shop Ingress, so the action traffic_limit can act on it. Stage 2 preliminary matrices ran with the
+# direct path `frontend:80`. The init container's reachability check uses the same address.
+- op: replace
+  path: /spec/template/spec/containers/0/env
+  value:
+    - name: FRONTEND_ADDR
+      value: "frontend-proxy:80"
+    - name: USERS
+      value: "20"
+    - name: RATE
+      value: "2"
+- op: replace
+  path: /spec/template/spec/initContainers/0/env
+  value:
+    - name: FRONTEND_ADDR
+      value: "frontend-proxy:80"

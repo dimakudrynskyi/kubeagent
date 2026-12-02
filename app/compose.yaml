@@ -1,0 +1,247 @@
+# Local control plane + services (ADR-004/009). The Kubernetes stand lives in the cloud;
+# every container reaches it through its own kubeconfig and the published Prometheus/Jaeger URLs.
+# Secrets come from ../.env (never committed).
+
+name: rcagent
+
+x-env: &stand-env
+  PROMETHEUS_URL: ${PROMETHEUS_URL}
+  JAEGER_URL: ${JAEGER_URL}
+  INGRESS_USER: ${INGRESS_USER}
+  INGRESS_PASSWORD: ${INGRESS_PASSWORD}
+  RESULTS_DIR: /results
+  CONFIGS_DIR: /app/configs
+
+# Service URLs inside the compose network.
+x-urls: &service-urls
+  ACTUATOR_URL: http://actuator:8011
+  BRAIN_URL: http://brain:8012
+  RUNNER_URL: http://runner-api:8013
+  DJANGO_URL: http://web:8000
+
+x-llm-env: &llm-env
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+  GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
+  OLLAMA_HOST: ${OLLAMA_HOST:-}
+
+# Hardening shared by the Python services that hold stand credentials (actuator, brain, runner-api):
+# operator uid (to read the 0600 kubeconfigs), read-only root fs, no capabilities, no privilege gain.
+x-hardening: &hardening
+  user: "${HOST_UID:-10001}:${HOST_GID:-10001}"
+  read_only: true
+  tmpfs:
+    - /tmp
+  cap_drop: [ALL]
+  security_opt:
+    - no-new-privileges:true
+
+# Django env shared by web and its control-loop sidecar. Least privilege: the READ token of the
+# actuator (GET /actions*, kill switch) — never ACTUATOR_TOKEN, which can execute actions.
+x-web-env: &web-env
+  <<: [*stand-env, *service-urls]
+  DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?set DJANGO_SECRET_KEY in ../.env}
+  DJANGO_DEBUG: ${DJANGO_DEBUG:-0}
+  DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,web
+  DJANGO_CSRF_TRUSTED_ORIGINS: http://localhost:5173,http://localhost:8000
+  DATABASE_URL: postgres://rcagent:${POSTGRES_PASSWORD:-rcagent}@postgres:5432/rcagent
+  REDIS_URL: redis://redis:6379/0
+  KUBECONFIG_VIEWER: /kubeconfigs/viewer.kubeconfig
+  ACTUATOR_READ_TOKEN: ${ACTUATOR_READ_TOKEN:-}
+  BRAIN_TOKEN: ${BRAIN_TOKEN:-}
+  RUNNER_TOKEN: ${RUNNER_TOKEN:-}
+
+x-web-volumes: &web-volumes
+  - ../results:/results:ro
+  - ./configs:/app/configs:ro
+  - ./infra/kubeconfigs/viewer.kubeconfig:/kubeconfigs/viewer.kubeconfig:ro
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: rcagent
+      POSTGRES_USER: rcagent
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-rcagent}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rcagent -d rcagent"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    # Host port only for operator access (psql); 55432 avoids a native postgres on 5432.
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-55432}:5432"
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    environment: *web-env
+    # Only the viewer kubeconfig (the directory also holds admin/runner/actuator credentials).
+    volumes: *web-volumes
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8000:8000"
+    command: >
+      sh -c "python manage.py migrate --noinput &&
+             python manage.py seed_configs &&
+             python manage.py import_runs --dir /results/raw &&
+             daphne -b 0.0.0.0 -p 8000 control.asgi:application"
+
+  # Django control loop (approvals, audit sync, status push): same image, env and database as web.
+  control-loop:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    environment: *web-env
+    volumes: *web-volumes
+    depends_on:
+      web:
+        condition: service_started
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+    command: ["python", "manage.py", "control_loop", "--interval", "5"]
+
+  # The only writer to the stand (ARCHITECTURE.md §8–9). One replica only: startup recovery treats
+  # every open action row as abandoned (services/actuator/src/rcagent_actuator/recovery.py).
+  actuator:
+    build:
+      context: .
+      dockerfile: services/actuator/Dockerfile
+    environment:
+      CONFIGS_DIR: /app/configs
+      # Shares the control-plane postgres; tables live in schema `actuator` (created on startup).
+      ACTUATOR_DB: postgresql+psycopg://rcagent:${POSTGRES_PASSWORD:-rcagent}@postgres:5432/rcagent
+      ACTUATOR_DB_SCHEMA: actuator
+      # Empty token = every protected endpoint answers 401 (the service logs a warning).
+      ACTUATOR_TOKEN: ${ACTUATOR_TOKEN:-}
+      # Read scope (web/UI): GET /actions*, GET/POST /kill-switch; 403 on POST /actions and rollback.
+      ACTUATOR_READ_TOKEN: ${ACTUATOR_READ_TOKEN:-}
+      KILL_SWITCH: ${KILL_SWITCH:-0}
+      ACTUATOR_DRY_RUN_ONLY: ${ACTUATOR_DRY_RUN_ONLY:-0}
+      KUBECONFIG_ACTUATOR: /kubeconfigs/actuator-rw.kubeconfig
+      BOUTIQUE_NAMESPACE: boutique
+    # Only the actuator's own kubeconfig: the directory also holds admin/runner credentials.
+    volumes:
+      - ./configs:/app/configs:ro
+      - ./infra/kubeconfigs/actuator-rw.kubeconfig:/kubeconfigs/actuator-rw.kubeconfig:ro
+    # The kubeconfig is mode 0600 and owned by the operator, so the container runs with the operator's
+    # uid/gid (exported by the Makefile: HOST_UID=$(id -u), HOST_GID=$(id -g)); the image's code is
+    # root-owned and world-readable, so any uid can run it but none can modify it.
+    <<: *hardening
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8011:8011"
+    deploy:
+      replicas: 1
+    restart: unless-stopped
+    # An in-flight action is synchronous (rollback waits up to 300 s for Ready): let it finish.
+    stop_grace_period: 6m
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8011/health', timeout=5)"]
+      interval: 15s
+      timeout: 6s
+      retries: 3
+      # Startup recovery runs before the API answers. Worst case: one interrupted rollback_deployment
+      # undo = template patch + wait_ready 300 s + k8s retries (5 attempts, backoff 0.5+1+2+4 s) ≈ 330 s.
+      start_period: 360s
+
+  # Incident orchestrator (agent, policy, actuator calls, SLO verification). Read-only cluster access.
+  brain:
+    build:
+      context: .
+      dockerfile: services/brain/Dockerfile
+    <<: *hardening
+    environment:
+      <<: [*stand-env, *service-urls, *llm-env]
+      BRAIN_TOKEN: ${BRAIN_TOKEN:-}
+      ACTUATOR_TOKEN: ${ACTUATOR_TOKEN:-}  # full scope: the brain executes and rolls back actions
+      KUBECONFIG_BRAIN: /kubeconfigs/brain-ro.kubeconfig
+      BRAIN_DB: sqlite:////data/brain.db  # persisted stages (resume after restart)
+      BOUTIQUE_NAMESPACE: boutique
+    volumes:
+      - ./configs:/app/configs:ro
+      - ./infra/kubeconfigs/brain-ro.kubeconfig:/kubeconfigs/brain-ro.kubeconfig:ro
+      - braindata:/data
+      # LLM spend ledger (rcagent_core.llm.budget: <RESULTS_DIR>/raw/.budget), shared with runner-api.
+      - ../results/raw/.budget:/results/raw/.budget
+    depends_on:
+      actuator:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8012:8012"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8012/health', timeout=5)"]
+      interval: 15s
+      timeout: 6s
+      retries: 3
+      start_period: 60s
+
+  # Experiment runner API: fault injection, incident loop (in-process brain for some configurations),
+  # cleanup through the actuator. Writes run records to ../results.
+  runner-api:
+    build:
+      context: .
+      dockerfile: infra/docker/runner.Dockerfile
+    <<: *hardening
+    environment:
+      <<: [*stand-env, *service-urls, *llm-env]
+      RUNNER_TOKEN: ${RUNNER_TOKEN:-}
+      BRAIN_TOKEN: ${BRAIN_TOKEN:-}
+      ACTUATOR_TOKEN: ${ACTUATOR_TOKEN:-}  # cleanup undoes scale/traffic actions through the actuator
+      KUBECONFIG_RUNNER: /kubeconfigs/runner-rw.kubeconfig
+      KUBECONFIG_BRAIN: /kubeconfigs/brain-ro.kubeconfig
+      BRAIN_DB: sqlite:////data/runner-brain.db
+      BOUTIQUE_NAMESPACE: boutique
+    volumes:
+      - ./configs:/app/configs:ro
+      - ./infra/kubeconfigs/runner-rw.kubeconfig:/kubeconfigs/runner-rw.kubeconfig:ro
+      - ./infra/kubeconfigs/brain-ro.kubeconfig:/kubeconfigs/brain-ro.kubeconfig:ro
+      - ../results:/results
+      - runnerdata:/data
+    depends_on:
+      brain:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8013:8013"
+    restart: unless-stopped
+    command: ["uvicorn", "rcagent_runner.api:app", "--host", "0.0.0.0", "--port", "8013"]
+
+  ui:
+    build:
+      context: ./ui
+      dockerfile: Dockerfile
+      target: dev
+    environment:
+      VITE_API_BASE: http://localhost:8000
+    volumes:
+      - ./ui:/ui
+      - /ui/node_modules
+    ports:
+      - "127.0.0.1:5173:5173"
+    depends_on:
+      - web
+
+volumes:
+  pgdata:
+  braindata:
+  runnerdata:

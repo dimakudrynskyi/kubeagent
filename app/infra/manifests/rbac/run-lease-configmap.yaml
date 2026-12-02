@@ -1,0 +1,15 @@
+# Cluster run lease (runner lease.py, ARCHITECTURE.md §9): one runner acts on the stand at a time
+# (remote matrix vs compose runner-api). Created by the admin so runner-rw needs no `create` on
+# configmaps (create cannot be limited by resourceNames); runner-rw may only get/update this name.
+#
+# APPLY ONCE (`kubectl apply -f run-lease-configmap.yaml`); DO NOT RE-APPLY while a run holds the
+# lease. There is deliberately no `data:` — the lease code treats missing keys as a free lease and
+# writes holder / run_id / holder_id / renewed_at / ttl_s itself with an optimistic replace (which
+# also drops kubectl's last-applied annotation, so a later apply cannot reset the keys).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: rcagent-run-lease
+  namespace: boutique
+  labels:
+    app.kubernetes.io/part-of: rcagent

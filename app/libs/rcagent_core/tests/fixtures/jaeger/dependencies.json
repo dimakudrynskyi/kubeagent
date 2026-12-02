@@ -1,0 +1,49 @@
+{
+ "data": [
+  {
+   "parent": "frontend",
+   "child": "productcatalogservice",
+   "callCount": 900
+  },
+  {
+   "parent": "frontend",
+   "child": "currencyservice",
+   "callCount": 700
+  },
+  {
+   "parent": "frontend",
+   "child": "recommendationservice",
+   "callCount": 300
+  },
+  {
+   "parent": "frontend",
+   "child": "checkoutservice",
+   "callCount": 120
+  },
+  {
+   "parent": "recommendationservice",
+   "child": "productcatalogservice",
+   "callCount": 300
+  },
+  {
+   "parent": "checkoutservice",
+   "child": "productcatalogservice",
+   "callCount": 200
+  },
+  {
+   "parent": "checkoutservice",
+   "child": "currencyservice",
+   "callCount": 150
+  },
+  {
+   "parent": "checkoutservice",
+   "child": "paymentservice",
+   "callCount": 118
+  },
+  {
+   "parent": "checkoutservice",
+   "child": "emailservice",
+   "callCount": 118
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "cartservice": {
+  "pods": [
+   {
+    "name": "cartservice-6d8f7b9c5d-fghij",
+    "phase": "Running",
+    "ready": true,
+    "restarts": 0,
+    "last_termination_reason": null,
+    "image": "us-central1-docker.pkg.dev/google-samples/microservices-demo/cartservice:v0.10.7",
+    "node": "ip-10-0-1-20",
+    "started_at": "2026-10-20T10:00:00+00:00"
+   },
+   {
+    "name": "cartservice-6d8f7b9c5d-abcde",
+    "phase": "Running",
+    "ready": false,
+    "restarts": 3,
+    "last_termination_reason": "OOMKilled",
+    "image": "us-central1-docker.pkg.dev/google-samples/microservices-demo/cartservice:v0.10.7",
+    "node": "ip-10-0-1-21",
+    "started_at": "2026-10-20T10:00:05+00:00"
+   }
+  ],
+  "deployment": {
+   "name": "cartservice",
+   "replicas": 2,
+   "ready_replicas": 1,
+   "revision": 4,
+   "image": "us-central1-docker.pkg.dev/google-samples/microservices-demo/cartservice:v0.10.7",
+   "env": {
+    "REDIS_ADDR": "redis-cart:6379"
+   },
+   "limits": {
+    "cpu": 0.3,
+    "memory": 134217728
+   },
+   "last_update": "2026-10-20T11:52:00+00:00"
+  },
+  "events": [
+   {
+    "time": "2026-10-20T11:50:00+00:00",
+    "object": "cartservice-6d8f7b9c5d-fghij",
+    "reason": "Unhealthy",
+    "message": "Readiness probe failed: timeout: failed to connect service \":7070\" within 1s"
+   },
+   {
+    "time": "2026-10-20T11:50:30+00:00",
+    "object": "cartservice-6d8f7b9c5d-abcde",
+    "reason": "BackOff",
+    "message": "Back-off restarting failed container server"
+   },
+   {
+    "time": "2026-10-20T11:51:00+00:00",
+    "object": "cartservice-6d8f7b9c5d-fghij",
+    "reason": "BackOff",
+    "message": "Back-off restarting failed container server"
+   },
+   {
+    "time": "2026-10-20T11:51:30+00:00",
+    "object": "cartservice-6d8f7b9c5d-abcde",
+    "reason": "Unhealthy",
+    "message": "Readiness probe failed: timeout: failed to connect service \":7070\" within 1s"
+   },
+   {
+    "time": "2026-10-20T11:52:00+00:00",
+    "object": "cartservice-6d8f7b9c5d-fghij",
+    "reason": "BackOff",
+    "message": "Back-off restarting failed container server"
+   },
+   {
+    "time": "2026-10-20T11:52:30+00:00",
+    "object": "cartservice-6d8f7b9c5d-abcde",
+    "reason": "BackOff",
+    "message": "Back-off restarting failed container server"
+   },
+   {
+    "time": "2026-10-20T11:53:00+00:00",
+    "object": "cartservice-6d8f7b9c5d-fghij",
+    "reason": "Unhealthy",
+    "message": "Readiness probe failed: timeout: failed to connect service \":7070\" within 1s"
+   },
+   {
+    "time": "2026-10-20T11:53:30+00:00",
+    "object": "cartservice-6d8f7b9c5d-abcde",
+    "reason": "BackOff",
+    "message": "Back-off restarting failed container server"
+   },
+   {
+    "time": "2026-10-20T11:54:00+00:00",
+    "object": "cartservice-6d8f7b9c5d-fghij",
+    "reason": "BackOff",
+    "message": "Back-off restarting failed container server"
+   },
+   {
+    "time": "2026-10-20T11:54:30+00:00",
+    "object": "cartservice-6d8f7b9c5d-abcde",
+    "reason": "Unhealthy",
+    "message": "Readiness probe failed: timeout: failed to connect service \":7070\" within 1s"
+   },
+   {
+    "time": "2026-10-20T11:55:00+00:00",
+    "object": "cartservice-6d8f7b9c5d-fghij",
+    "reason": "BackOff",
+    "message": "Back-off restarting failed container server"
+   },
+   {
+    "time": "2026-10-20T11:55:30+00:00",
+    "object": "cartservice-6d8f7b9c5d-abcde",
+    "reason": "BackOff",
+    "message": "Back-off restarting failed container server"
+   }
+  ],
+  "logs": {
+   "cartservice-6d8f7b9c5d-abcde": "info: Microsoft.Hosting.Lifetime[0] Now listening on: http://0.0.0.0:7070\ninfo: cartservice.cartstore.RedisCartStore[0] Connecting to Redis: redis-cart:6379,password=s3cr3t-P@ss\nwarn: GetCart called with userId=42 Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.payload.sig\nfail: Grpc.AspNetCore.Server.ServerCallHandler[6] Error when executing service method 'GetCart'.\n      StackExchange.Redis.RedisTimeoutException: Timeout performing HGET (5000ms)\ninfo: config {\"api_key\": \"AIzaSyD-not-a-real-key\", \"timeout\": 5}",
+   "cartservice-6d8f7b9c5d-fghij": "info: Microsoft.Hosting.Lifetime[0] Now listening on: http://0.0.0.0:7070\ninfo: GetCart ok token=abc123&user=7"
+  }
+ }
+}

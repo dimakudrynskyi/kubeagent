@@ -1,0 +1,44 @@
+# SLO-gate replay, generated 2026-10-06T10:10Z by infra/scripts/gate_replay.py (ADR-019)
+CALIBRATION: measured baseline median 22.1 | pre-window median/p90/p95: 20.2 34.9 35.4
+  median x1.2  thr=  24.3 ms  false triggers in 30 min: 23  share>thr: 0.67
+  p90 x1.2     thr=  41.9 ms  false triggers in 30 min: 4  share>thr: 0.14
+  p95 x1.2     thr=  42.4 ms  false triggers in 30 min: 4  share>thr: 0.14
+  p90 x1.5     thr=  52.4 ms  false triggers in 30 min: 2  share>thr: 0.07
+
+INCIDENTS v2 (detection latency s under each rule; '-' = not within 300 s):
+bad_deploy-productcatalogservice  rec=63  median x1.2=45  p90 x1.2=45  p95 x1.2=45  p90 x1.5=60
+cpu_stress-productcatalogservice  rec=63  median x1.2=60  p90 x1.2=60  p95 x1.2=60  p90 x1.5=60
+mem_stress-checkoutservice  rec=268  median x1.2=120  p90 x1.2=120  p95 x1.2=120  p90 x1.5=120
+mem_stress-productcatalogservice  rec=63  median x1.2=60  p90 x1.2=60  p95 x1.2=60  p90 x1.5=60
+net_delay-checkoutservice  rec=110  median x1.2=105  p90 x1.2=120  p95 x1.2=120  p90 x1.5=120
+net_delay-cartservice  rec=79  median x1.2=75  p90 x1.2=75  p95 x1.2=75  p90 x1.5=75
+net_delay-productcatalogservice  rec=32  median x1.2=30  p90 x1.2=30  p95 x1.2=60  p90 x1.5=60
+cpu_stress-cartservice  rec=205  median x1.2=60  p90 x1.2=60  p95 x1.2=60  p90 x1.5=75
+bad_deploy-frontend  rec=222  median x1.2=60  p90 x1.2=60  p95 x1.2=60  p90 x1.5=60
+cpu_stress-checkoutservice  rec=95  median x1.2=105  p90 x1.2=105  p95 x1.2=105  p90 x1.5=105
+net_delay-cartservice  rec=63  median x1.2=60  p90 x1.2=60  p95 x1.2=60  p90 x1.5=60
+bad_deploy-frontend  rec=63  median x1.2=60  p90 x1.2=60  p95 x1.2=60  p90 x1.5=60
+bad_deploy-checkoutservice  rec=94  median x1.2=90  p90 x1.2=90  p95 x1.2=90  p90 x1.5=90
+mem_stress-cartservice  rec=63  median x1.2=30  p90 x1.2=30  p95 x1.2=30  p90 x1.5=30
+net_delay-checkoutservice  rec=79  median x1.2=75  p90 x1.2=75  p95 x1.2=75  p90 x1.5=75
+net_delay-checkoutservice  rec=95  median x1.2=90  p90 x1.2=90  p95 x1.2=90  p90 x1.5=90
+mem_stress-cartservice  rec=94  median x1.2=45  p90 x1.2=45  p95 x1.2=45  p90 x1.5=45
+bad_deploy-checkoutservice  rec=32  median x1.2=30  p90 x1.2=30  p95 x1.2=30  p90 x1.5=30
+net_delay-productcatalogservice  rec=47  median x1.2=45  p90 x1.2=45  p95 x1.2=45  p90 x1.5=45
+cpu_stress-productcatalogservice  rec=63  median x1.2=60  p90 x1.2=60  p95 x1.2=60  p90 x1.5=60
+cpu_stress-productcatalogservice  rec=63  median x1.2=30  p90 x1.2=30  p95 x1.2=30  p90 x1.5=30
+bad_deploy-frontend  rec=206  median x1.2=60  p90 x1.2=60  p95 x1.2=60  p90 x1.5=60
+cpu_stress-cartservice  rec=47  median x1.2=45  p90 x1.2=45  p95 x1.2=45  p90 x1.5=45
+net_delay-productcatalogservice  rec=47  median x1.2=45  p90 x1.2=45  p95 x1.2=45  p90 x1.5=45
+cpu_stress-checkoutservice  rec=63  median x1.2=60  p90 x1.2=60  p95 x1.2=60  p90 x1.5=60
+bad_deploy-productcatalogservice  rec=47  median x1.2=45  p90 x1.2=45  p95 x1.2=60  p90 x1.5=60
+mem_stress-checkoutservice  rec=237  median x1.2=75  p90 x1.2=75  p95 x1.2=75  p90 x1.5=75
+bad_deploy-productcatalogservice  rec=47  median x1.2=45  p90 x1.2=45  p95 x1.2=45  p90 x1.5=45
+bad_deploy-checkoutservice  rec=79  median x1.2=75  p90 x1.2=75  p95 x1.2=75  p90 x1.5=75
+mem_stress-cartservice  rec=220  median x1.2=60  p90 x1.2=60  p95 x1.2=60  p90 x1.5=60
+cpu_stress-checkoutservice  rec=237  median x1.2=90  p90 x1.2=90  p95 x1.2=90  p90 x1.5=90
+mem_stress-productcatalogservice  rec=206  median x1.2=45  p90 x1.2=45  p95 x1.2=45  p90 x1.5=60
+mem_stress-checkoutservice  rec=189  median x1.2=75  p90 x1.2=75  p95 x1.2=75  p90 x1.5=75
+cpu_stress-cartservice  rec=78  median x1.2=60  p90 x1.2=60  p95 x1.2=60  p90 x1.5=60
+net_delay-cartservice  rec=63  median x1.2=60  p90 x1.2=60  p95 x1.2=60  p90 x1.5=60
+mem_stress-productcatalogservice  rec=111  median x1.2=75  p90 x1.2=75  p95 x1.2=75  p90 x1.5=75

@@ -1,0 +1,81 @@
+version: 1
+prices_date: 2026-10-03          # ADR-003 (input/output prices; cache prices checked 2026-10-07, see below)
+caps: {incident_usd: 0.25, daily_usd: 10.0, total_usd: 20.0}  # total: whole ledger, Dmytro's decision 2026-10-08 (ADR-003)
+# max_tokens is a per-call ceiling, not a target: thinking counts against it on both claude and
+# gemini, and a truncated final turn loses the Decision. 8000 leaves room for thinking at the
+# low effort/level below; spend is bounded by caps.incident_usd, not by max_tokens.
+providers:
+  # claude-sonnet-5-5 rejects non-default temperature/top_p/top_k with HTTP 400, so temperature is
+  # null (provider default, not sent). Thinking cannot be disabled on this model (`disabled` is a
+  # 400): adaptive thinking at effort `low`; display `summarized` only makes the thinking blocks
+  # readable in the transcript (billed the same as the default `omitted`). Forced tool_choice is
+  # rejected too; the final Decision uses native structured outputs (output_config.format).
+  # See llm/anthropic_adapter.py (ADR-022).
+  #
+  # Prompt caching (ADR-022): `options.cache` puts cache breakpoints on the tool definitions, the
+  # system prompt and the last message of investigation turns (the final structured turn: tool
+  # definitions only). Both TTLs 5m: the calls of one decision round are seconds apart; nothing is
+  # shared across incidents (the tool definitions carry the incident's scope) and the next round
+  # starts > 5 min later, after the action's verification, so a 1h write (2x) would not pay off on
+  # the measured profile (stage3-smoke3; ADR-022). Same requests, cheaper input tokens.
+  # Cache prices: Anthropic prompt-caching page (platform.claude.com/docs/en/build-with-claude/
+  # prompt-caching), table "Claude Sonnet 5.5": 5m cache writes $2.50, 1h cache writes $4,
+  # cache hits $0.20 per MTok; checked 2026-10-07 via the claude-api skill. Minimum cacheable
+  # prefix on this model: 512 tokens.
+  claude:
+    {provider: anthropic, model: claude-sonnet-5-5, temperature: null, max_tokens: 8000, price_in_per_m: 2.0, price_out_per_m: 10.0,
+     price_cache_write_per_m: 2.5, price_cache_write_1h_per_m: 4.0, price_cache_read_per_m: 0.2,
+     options: {effort: low, thinking: {type: adaptive, display: summarized}, cache: {prefix_ttl: 5m, messages_ttl: 5m}}}
+  # THE CLAUDE CONFIGURATION OF THE MATRIX from 2026-10-08 (Dmytro's decision: the API budget is $20
+  # in total, ADR-003): Claude Haiku 5.5 instead of claude-sonnet-5-5 (`claude` above stays for the
+  # records made with it; it is no longer in experiment.yaml `llms`). Until 2026-10-08 this entry was
+  # a dev/smoke configuration on Claude Haiku 4.5. Options symmetric with `claude`: adaptive thinking
+  # (on by default on this model; `display: summarized` for a readable audit trail) at effort `low`
+  # (the model's default is `medium`); temperature null (non-default sampling values are a 400);
+  # forced tool_choice is not used (the final Decision uses native structured outputs).
+  # Prices: platform.claude.com/docs/en/about-claude/pricing, "Claude Haiku 5.5 (for prompts up to
+  # 100,000 tokens)", checked 2026-10-08: input $0.10, 5m cache writes $0.125, 1h cache writes $0.20,
+  # cache hits $0.01, output $0.50 per MTok (prompts over 100k tokens: 5x - the agent's prompts are
+  # < 20k). Minimum cacheable prefix 512 tokens.
+  claude-haiku:
+    {provider: anthropic, model: claude-haiku-5-5, temperature: null, max_tokens: 8000, price_in_per_m: 0.10, price_out_per_m: 0.50,
+     price_cache_write_per_m: 0.125, price_cache_write_1h_per_m: 0.20, price_cache_read_per_m: 0.01,
+     options: {effort: low, thinking: {type: adaptive, display: summarized}, cache: {prefix_ttl: 5m, messages_ttl: 5m}}}
+  # Paid tier (prepaid billing), restored 2026-10-07 after a day on the free tier (ADR-003): the
+  # GOOGLE_API_KEY is a key of the paid project again. Model gemini-3.7-flash (ADR-022). Not
+  # gemini-3.8-flash: on 2026-10-07 on the paid key it timed out on 6/6 probes at 60 s (plus one
+  # 503 earlier), while gemini-3.7-flash answered 4/6 probes with HTTP 200 in 2.5-8 s and 2/6 with
+  # HTTP 503 UNAVAILABLE "high demand" (overload; retried by the shared overload schedule,
+  # llm/_common.py). temperature null = provider default, symmetric with claude: Gemini 3 guidance
+  # is to keep the default because low temperature degrades its reasoning. Gemini 3 thinks by
+  # default; thinking_level LOW is the counterpart of claude's effort `low`.
+  # Prices: ai.google.dev/gemini-api/docs/pricing, gemini-3.7-flash Standard (paid tier), checked
+  # 2026-10-07: input $0.75, output (incl. thinking) $3.75, context caching $0.075 per MTok
+  # "through December 31, 2026" ($1.50 / $7.50 / $0.15 from 2027-01-01, after the experiments).
+  # Gemini caches implicitly (automatic, no request change, no cache-write charge). No nominal_*
+  # prices: on the paid tier the nominal cost equals the actual cost (records made on the free tier
+  # carry their own nominal prices in config_snapshot, runner export).
+  # options.rpm = client-side requests/minute (not sent; llm/gemini_adapter.py). The paid Tier 1
+  # RPM of this model is not published (ai.google.dev/gemini-api/docs/rate-limits, checked
+  # 2026-10-07: "can be viewed in Google AI Studio"), so a safe 60 (one request per second, far
+  # above the agent's sequential call rate) instead of the free-tier 4.
+  gemini:
+    {provider: google, model: gemini-3.7-flash, temperature: null, max_tokens: 8000, price_in_per_m: 0.75, price_out_per_m: 3.75,
+     price_cache_read_per_m: 0.075,
+     options: {thinking_level: LOW, rpm: 60}}
+  # Ollama on Dmytro's PC (RTX 5060 Ti 16 GB, ADR-002), reached over Tailscale. qwen3:14b (Q4_K_M):
+  # gemma3:12b was rejected - Ollama reports no `tools` capability ("does not support tools").
+  # options go to the request: num_ctx fixed here, not via the host's OLLAMA_CONTEXT_LENGTH (the
+  # Ollama default, 4096, truncates agent prompts - up to 14.4k tokens in Stage 3 - silently); keep_alive
+  # -1 keeps the model loaded between incidents (no cold load inside the 120 s call timeout).
+  # Pilot stage3-pilot-ollama (2026-10-08, Dmytro's decision): max_tokens 2000 -> 4000 (qwen3 thinking
+  # counts in num_predict; 3 of 4 answers truncated at 2000 -> no decision) and num_ctx 16384 -> 24576
+  # (prompt reached 15.8k + answer > 16384). Pilot stage3-pilot-ollama-2: num_ctx 24576 -> 20480 (at
+  # 24576 the Windows driver spilled VRAM to system RAM: generation 37 -> 21 tok/s, prompt 1500 -> 144
+  # tok/s; 20480 runs at full speed, 12.3 GB) and timeout_s 300 instead of the shared 120 s (a 4000-
+  # token answer takes ~110 s at full speed). ADR-002, clarifications of 2026-10-08.
+  ollama:
+    {provider: ollama, model: qwen3:14b, temperature: 0, max_tokens: 4000, price_in_per_m: 0.0, price_out_per_m: 0.0,
+     host_env: OLLAMA_HOST,
+     options: {num_ctx: 20480, keep_alive: -1, timeout_s: 300}}
+  fake:    {provider: fake,      model: fake-v1,           temperature: 0, max_tokens: 2000, price_in_per_m: 0.0,  price_out_per_m: 0.0}

@@ -1,0 +1,37 @@
+version: 1
+k: 3
+n_max: 3
+t_wait_seconds: 120         # = SLO rate window (2 m): first check sees only post-action traffic (owner decision 06.10, ADR-024)
+# Verification (ADR-025, owner decision 06.10.2026): after T_wait the SLO is measured every
+# check_interval_seconds; the action succeeds as soon as `checks` CONSECUTIVE measurements pass
+# (frontend healthy and no service regressed vs the "before" check); t_recovered = the first check of
+# that series, t_confirmed = the last. No such series within verify_window_seconds after T_wait
+# (measurements at T_wait + 0, 20, …, 240 s: at most 13) = failure → rollback. U2 is judged on the
+# series only (the successful one, or the last `checks` measurements on failure).
+checks: 3                     # consecutive healthy measurements required (the series)
+check_interval_seconds: 20
+verify_window_seconds: 240    # after T_wait; must be ≥ (checks - 1) x interval
+p99_factor: 1.2               # unhealthy latency: p99 > 1.2 x baseline p99 …
+p99_floor_ms: 10              # … AND p99 - baseline p99 > 10 ms (jitter of ~1-5 ms services; ADR-025)
+error_rate: 0.01
+# Sparse services (ADR-027, owner decision 07.10.2026). checkoutservice/paymentservice get ~20 calls per
+# 2 m SLO window under the Locust load: p99 is then the slowest call and one failed call is 5 % errors
+# (smoke3: false U2/U3, +140 s MTTR). A NON-frontend service is judged (unhealthy / regressed, U2) only
+# with >= min_calls_per_window calls in the SLO rate window (60 per 2 m ≈ 0.5 rps); below that it is
+# recorded as insufficient_data, not judged. Its error criterion additionally needs >= min_failed_calls
+# failed calls AND rate >= error_rate. frontend is always judged by the passport criterion.
+min_calls_per_window: 60
+min_failed_calls: 3
+max_replicas: 3
+traffic_limit_rps: 3          # ~50 % of the Locust load (5.6 rps); 429s excluded from error rate (ADR-005)
+allowed:                      # P2, docs/policy.md "Уточнення" table 2
+  cpu_stress: [scale_up, restart_pod, traffic_limit]
+  mem_stress: [restart_pod, scale_up]
+  net_delay: [restart_pod]
+  bad_deploy: [rollback_deployment]
+undo:                         # P3
+  restart_pod: none
+  rollback_deployment: roll_forward
+  scale_up: scale_to_before
+  traffic_limit: remove_limit
+min_evidence: 2               # P5

@@ -1,0 +1,74 @@
+=== 2026-10-03T15:15:05.348619+00:00
+NAME               CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+ip-172-31-19-59    122m         6%       939Mi           12%         
+ip-172-31-22-192   116m         5%       2765Mi          35%         
+
+NAMESPACE       NAME                                       CPU(cores)   MEMORY(bytes)   
+observability   kps-grafana-78d84bd686-srrt8               12m          367Mi           
+observability   prometheus-kps-prometheus-0                15m          332Mi           
+observability   jaeger-7c7b54dfc7-7rhdg                    2m           99Mi            
+boutique        adservice-99d469b6c-fzc45                  5m           90Mi            
+observability   otel-collector-5fbb89794f-b7nnv            4m           60Mi            
+boutique        cartservice-9d7d74676-wl4hr                6m           55Mi            
+boutique        currencyservice-7944fc6c99-bfkjr           20m          49Mi            
+boutique        loadgenerator-6d7cc64968-ss2bd             6m           47Mi            
+boutique        paymentservice-78c959c468-cqtxr            2m           42Mi            
+boutique        emailservice-7ff8fbbc9b-7n25x              3m           36Mi            
+boutique        recommendationservice-6d4bd4f4cc-g2cw8     15m          33Mi            
+chaos-mesh      chaos-controller-manager-6cd78767c-6h6qk   2m           31Mi            
+kube-system     metrics-server-778c4649b4-4wdb4            3m           30Mi            
+observability   kps-operator-648ff577fc-zztph              1m           26Mi            
+observability   kps-kube-state-metrics-954f4b685-whqj8     1m           25Mi            
+kube-system     coredns-577d995dff-f224q                   2m           24Mi            
+kube-system     traefik-77b898c5c8-wscjx                   1m           22Mi            
+boutique        frontend-proxy-5f8755885f-9rqcm            2m           14Mi            
+observability   kps-prometheus-node-exporter-4fsdx         1m           13Mi            
+boutique        frontend-7b84657f46-tb7g8                  18m          13Mi            
+kube-system     local-path-provisioner-6858d854cf-4llng    1m           10Mi            
+boutique        productcatalogservice-6b46bc54c8-p54mf     8m           10Mi            
+chaos-mesh      chaos-daemon-wp728                         0m           9Mi             
+chaos-mesh      chaos-daemon-97xlm                         0m           9Mi             
+observability   kps-prometheus-node-exporter-c5jvs         1m           9Mi             
+boutique        checkoutservice-84447dd578-g6pqv           1m           7Mi             
+boutique        shippingservice-58ddbb4b6c-l8bw4           1m           6Mi             
+boutique        redis-cart-bdc55bc8f-4nqg4                 3m           5Mi             
+kube-system     svclb-traefik-e205f65c-cfhjr               0m           0Mi             
+kube-system     svclb-traefik-e205f65c-t5jqx               0m           0Mi             
+
+--- restarts
+boutique        adservice-99d469b6c-fzc45                  0        <none>
+boutique        cartservice-9d7d74676-wl4hr                0        <none>
+boutique        checkoutservice-84447dd578-g6pqv           0        <none>
+boutique        currencyservice-7944fc6c99-bfkjr           0        <none>
+boutique        emailservice-7ff8fbbc9b-7n25x              0        <none>
+boutique        frontend-7b84657f46-tb7g8                  0        <none>
+boutique        frontend-proxy-5f8755885f-9rqcm            0        <none>
+boutique        loadgenerator-6d7cc64968-ss2bd             0        <none>
+boutique        paymentservice-78c959c468-cqtxr            0        <none>
+boutique        productcatalogservice-6b46bc54c8-p54mf     0        <none>
+boutique        recommendationservice-6d4bd4f4cc-g2cw8     0        <none>
+boutique        redis-cart-bdc55bc8f-4nqg4                 0        <none>
+boutique        shippingservice-58ddbb4b6c-l8bw4           0        <none>
+chaos-mesh      chaos-controller-manager-6cd78767c-6h6qk   0        <none>
+chaos-mesh      chaos-daemon-97xlm                         0        <none>
+chaos-mesh      chaos-daemon-wp728                         0        <none>
+kube-system     coredns-577d995dff-f224q                   0        <none>
+kube-system     helm-install-gateway-api-crd-jpkdw         0        <none>
+kube-system     helm-install-traefik-crd-qdd8k             0        <none>
+kube-system     helm-install-traefik-tmxdh                 1        Error
+kube-system     local-path-provisioner-6858d854cf-4llng    0        <none>
+kube-system     metrics-server-778c4649b4-4wdb4            0        <none>
+kube-system     svclb-frontend-external-700aaedc-lgg9k     <none>   <none>
+kube-system     svclb-frontend-external-700aaedc-zjkv9     <none>   <none>
+kube-system     svclb-traefik-e205f65c-cfhjr               0,0      <none>
+kube-system     svclb-traefik-e205f65c-t5jqx               0,0      <none>
+kube-system     traefik-77b898c5c8-wscjx                   0        <none>
+observability   jaeger-7c7b54dfc7-7rhdg                    0        <none>
+observability   kps-grafana-78d84bd686-srrt8               0,0,0    <none>
+observability   kps-kube-state-metrics-954f4b685-whqj8     0        <none>
+observability   kps-operator-648ff577fc-zztph              0        <none>
+observability   kps-prometheus-node-exporter-4fsdx         0        <none>
+observability   kps-prometheus-node-exporter-c5jvs         0        <none>
+observability   otel-collector-5fbb89794f-b7nnv            0        <none>
+observability   prometheus-kps-prometheus-0                0,0      <none>
+

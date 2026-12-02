@@ -1,0 +1,47 @@
+# Prometheus scrape of the Envoy admin stats of frontend-proxy (kube-prometheus-stack selects every
+# PodMonitor: podMonitorSelectorNilUsesHelmValues=false). Source of `shed_rate_429` (ADR-005,
+# rcagent_core.features.SHED_RATE_429_QUERY).
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: frontend-proxy
+  namespace: boutique
+  labels:
+    app: frontend-proxy
+    release: kps
+spec:
+  selector:
+    matchLabels:
+      app: frontend-proxy
+  podMetricsEndpoints:
+    - port: admin
+      path: /stats/prometheus
+      interval: 15s
+---
+# The Envoy admin listener is unauthenticated (it also serves /quitquitquit, /runtime_modify):
+# only the Prometheus pods of kube-prometheus-stack may reach port 9901; the HTTP listener 8080
+# stays open to all (Traefik, Locust, the TCP readiness probe).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: frontend-proxy
+  namespace: boutique
+spec:
+  podSelector:
+    matchLabels:
+      app: frontend-proxy
+  policyTypes: [Ingress]
+  ingress:
+    - ports:
+        - port: 8080
+          protocol: TCP
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: observability
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: prometheus
+      ports:
+        - port: 9901
+          protocol: TCP

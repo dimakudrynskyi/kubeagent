@@ -1,0 +1,275 @@
+{
+  "kind": "actions-verify",
+  "t_start": "2026-10-06T14:17:48.637139+00:00",
+  "incident_id": "verify-20261006T141748Z",
+  "actuator": "make actuator-dev (sqlite app/.dev/actuator.db, kubeconfig actuator-rw)",
+  "observer": "kubectl / kubernetes client with the admin kubeconfig (reads, exec printenv only)",
+  "params": {
+    "traffic_rps": 3,
+    "load_rps": 8.0,
+    "load_s": 60,
+    "shop_url": "http://shop.13.50.75.129.nip.io"
+  },
+  "baseline": {
+    "deployments": {
+      "adservice": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice:v0.10.7"
+        ]
+      },
+      "cartservice": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice:v0.10.7"
+        ]
+      },
+      "checkoutservice": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice:v0.10.7"
+        ]
+      },
+      "currencyservice": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice:v0.10.7"
+        ]
+      },
+      "emailservice": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice:v0.10.7"
+        ]
+      },
+      "frontend": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend:v0.10.7"
+        ]
+      },
+      "frontend-proxy": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "envoyproxy/envoy:v1.39.1"
+        ]
+      },
+      "loadgenerator": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/loadgenerator:v0.10.7"
+        ]
+      },
+      "paymentservice": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/paymentservice:v0.10.7"
+        ]
+      },
+      "productcatalogservice": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7"
+        ]
+      },
+      "recommendationservice": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice:v0.10.7"
+        ]
+      },
+      "redis-cart": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "redis:alpine"
+        ]
+      },
+      "shippingservice": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/shippingservice:v0.10.7"
+        ]
+      }
+    },
+    "rate_limit_rps": "100000"
+  },
+  "steps": {
+    "kill_switch": {
+      "kill_switch_on": {
+        "enabled": true,
+        "reason": "verify_actions kill-switch test",
+        "changed_at": "2026-10-06T14:17:50.867438Z",
+        "changed_by": "verify_actions",
+        "env_override": false
+      },
+      "http": 201,
+      "state": "refused",
+      "error": "kill_switch: verify_actions kill-switch test",
+      "refused_with_prefix": true,
+      "before_empty": true,
+      "cluster_unchanged": true,
+      "wall_s": 0.01,
+      "kill_switch_off": {
+        "enabled": false,
+        "reason": "verify_actions done",
+        "changed_at": "2026-10-06T14:17:51.126948Z",
+        "changed_by": "verify_actions",
+        "env_override": false
+      },
+      "t_start": "2026-10-06T14:17:50.773156+00:00",
+      "t_end": "2026-10-06T14:17:51.129543+00:00"
+    }
+  },
+  "actuator_startup_s": 1.57,
+  "health": {
+    "status": "ok",
+    "db": true,
+    "dry_run_only": false,
+    "kill_switch": {
+      "enabled": false,
+      "reason": "",
+      "changed_at": null,
+      "changed_by": null,
+      "env_override": false
+    },
+    "open_actions": 0
+  },
+  "actions": [
+    {
+      "action_id": "904336c0df2240e59a555f9accf9c6e5",
+      "incident_id": "verify-20261006T141748Z",
+      "seq": 1,
+      "action": "scale_up",
+      "target": "cartservice",
+      "params": {},
+      "state": "refused",
+      "before": {},
+      "after": {},
+      "undo": null,
+      "t_requested": "2026-10-06T14:17:50.873296Z",
+      "t_before_recorded": null,
+      "t_done": "2026-10-06T14:17:50.875459Z",
+      "error": "kill_switch: verify_actions kill-switch test",
+      "dry_run": false,
+      "policy_check_seq": null,
+      "unsafe": []
+    }
+  ],
+  "kill_switch_final": {
+    "enabled": false,
+    "reason": "verify_actions end",
+    "changed_at": "2026-10-06T14:17:51.133242Z",
+    "changed_by": "verify_actions",
+    "env_override": false
+  },
+  "final": {
+    "deployments": {
+      "adservice": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice:v0.10.7"
+        ]
+      },
+      "cartservice": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice:v0.10.7"
+        ]
+      },
+      "checkoutservice": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice:v0.10.7"
+        ]
+      },
+      "currencyservice": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice:v0.10.7"
+        ]
+      },
+      "emailservice": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice:v0.10.7"
+        ]
+      },
+      "frontend": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend:v0.10.7"
+        ]
+      },
+      "frontend-proxy": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "envoyproxy/envoy:v1.39.1"
+        ]
+      },
+      "loadgenerator": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/loadgenerator:v0.10.7"
+        ]
+      },
+      "paymentservice": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/paymentservice:v0.10.7"
+        ]
+      },
+      "productcatalogservice": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7"
+        ]
+      },
+      "recommendationservice": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice:v0.10.7"
+        ]
+      },
+      "redis-cart": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "redis:alpine"
+        ]
+      },
+      "shippingservice": {
+        "replicas": 1,
+        "ready": 1,
+        "images": [
+          "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/shippingservice:v0.10.7"
+        ]
+      }
+    },
+    "rate_limit_rps": "100000"
+  },
+  "t_end": "2026-10-06T14:17:51.812009+00:00"
+}

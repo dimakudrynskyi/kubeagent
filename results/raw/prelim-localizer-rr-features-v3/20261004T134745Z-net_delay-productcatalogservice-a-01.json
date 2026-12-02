@@ -1,0 +1,512 @@
+{
+  "schema_version": 1,
+  "run_id": "20261004T134745Z-net_delay-productcatalogservice-a-01",
+  "experiment_id": "prelim-localizer-rr-features-v3",
+  "configuration": "a",
+  "seed": 42,
+  "seq": 1,
+  "t_created": "2026-10-04T13:47:45.025446Z",
+  "scenario": {
+    "id": "net_delay-productcatalogservice",
+    "fault_type": "net_delay",
+    "target": "productcatalogservice",
+    "params": {
+      "mode": "one",
+      "action": "delay",
+      "direction": "to",
+      "delay": {
+        "latency": "500ms",
+        "jitter": "100ms",
+        "correlation": "25"
+      }
+    }
+  },
+  "versions": {
+    "rcagent_core": "0.1.0",
+    "baro": "0.2.2",
+    "online_boutique": "v0.10.7",
+    "k3s": "v1.37.1+k3s1",
+    "chaos_mesh": "2.8.4",
+    "git_commit": "f357990"
+  },
+  "load": {
+    "generator": "locust",
+    "users": 20,
+    "rate": 2
+  },
+  "config_snapshot": {
+    "detector": {
+      "window_minutes": 15,
+      "step_seconds": 15,
+      "poll_seconds": 15,
+      "trigger": "bocpd_and_slo",
+      "recent_cp_seconds": 60,
+      "slo": {
+        "service": "frontend",
+        "p99_factor": 1.2,
+        "error_rate": 0.01,
+        "consecutive": 3,
+        "rate_window": "2m"
+      },
+      "slo_only_after_seconds": 180,
+      "t_max_detect_seconds": 300
+    },
+    "experiment": {
+      "load": {
+        "generator": "locust",
+        "users": 20,
+        "rate": 2
+      },
+      "baseline_minutes": 5,
+      "baseline_reuse_minutes": 15,
+      "observe_seconds": 60,
+      "t_max_incident_seconds": 600,
+      "health": {
+        "checks": 3,
+        "interval_seconds": 20,
+        "timeout_seconds": 300,
+        "p99_factor": 1.2,
+        "error_rate": 0.01
+      }
+    },
+    "scenarios_file": "configs/scenarios.yaml",
+    "rerank_source_run_id": "20261004T134745Z-net_delay-productcatalogservice-a-01",
+    "features": "features-v3"
+  },
+  "baseline": {
+    "t_from": "2026-10-04T13:34:16Z",
+    "t_to": "2026-10-04T13:39:16Z",
+    "p99_ms": {
+      "frontend": 24.625,
+      "checkoutservice": 22.9,
+      "productcatalogservice": 4.95,
+      "currencyservice": 4.95,
+      "paymentservice": 4.95,
+      "emailservice": 4.95,
+      "recommendationservice": 4.95,
+      "cartservice": 4.95,
+      "shippingservice": 4.95,
+      "adservice": 4.95,
+      "redis-cart": 0.0,
+      "loadgenerator": 0.0
+    },
+    "error_rate": {
+      "frontend": 0.0,
+      "checkoutservice": 0.0,
+      "productcatalogservice": 0.0,
+      "currencyservice": 0.0,
+      "paymentservice": 0.0,
+      "emailservice": 0.0,
+      "recommendationservice": 0.0,
+      "cartservice": 0.0,
+      "shippingservice": 0.0,
+      "adservice": 0.0,
+      "redis-cart": 0.0,
+      "loadgenerator": 0.0
+    },
+    "rps": {
+      "frontend": 5.717006802721089
+    }
+  },
+  "ground_truth": {
+    "fault_type": "net_delay",
+    "target": "productcatalogservice",
+    "t_inject": "2026-10-04T13:47:47.192866Z",
+    "params": {
+      "latency": "500ms",
+      "jitter": "100ms",
+      "correlation": "25"
+    },
+    "chaos_object": "NetworkChaos/rc-net-delay-productcatalogservice-20261004t134745z-net-delay-p",
+    "deployment_revision_before": null
+  },
+  "detection": {
+    "t_detect": "2026-10-04T14:03:54.893298Z",
+    "trigger": "slo_only",
+    "bocpd_index": null,
+    "t_change_estimate": "2026-10-04T13:48:05.749711Z",
+    "slo_breach_samples": 3,
+    "latency_s": 967.700432
+  },
+  "ranking": {
+    "method": "baro",
+    "version": "0.2.2",
+    "features": "features-v3",
+    "window_from": "2026-10-04T13:48:54Z",
+    "window_to": "2026-10-04T14:04:54Z",
+    "anomaly_index": 1,
+    "ranks": [
+      {
+        "service": "productcatalogservice",
+        "score": 234.66666666666666,
+        "best_metric": "error-client"
+      },
+      {
+        "service": "frontend",
+        "score": 205.33333333333326,
+        "best_metric": "error"
+      },
+      {
+        "service": "currencyservice",
+        "score": 54.48333333333371,
+        "best_metric": "latency-client-99"
+      },
+      {
+        "service": "recommendationservice",
+        "score": 42.66666666666666,
+        "best_metric": "error-client"
+      },
+      {
+        "service": "checkoutservice",
+        "score": 14.666666666666664,
+        "best_metric": "error"
+      },
+      {
+        "service": "paymentservice",
+        "score": 4.95,
+        "best_metric": "latency-client-99"
+      },
+      {
+        "service": "emailservice",
+        "score": 4.95,
+        "best_metric": "latency-client-99"
+      },
+      {
+        "service": "loadgenerator",
+        "score": 1.2999999999999972,
+        "best_metric": "mem"
+      },
+      {
+        "service": "cartservice",
+        "score": 0.7000000000000028,
+        "best_metric": "mem"
+      },
+      {
+        "service": "adservice",
+        "score": 0.29999999999999716,
+        "best_metric": "mem"
+      },
+      {
+        "service": "shippingservice",
+        "score": 0.20000000000000018,
+        "best_metric": "mem"
+      },
+      {
+        "service": "redis-cart",
+        "score": 0.20000000000000018,
+        "best_metric": "mem"
+      }
+    ],
+    "column_ranks": [
+      {
+        "column": "productcatalogservice_error-client",
+        "score": 234.66666666666666
+      },
+      {
+        "column": "frontend_error",
+        "score": 205.33333333333326
+      },
+      {
+        "column": "currencyservice_latency-client-99",
+        "score": 54.48333333333371
+      },
+      {
+        "column": "recommendationservice_error-client",
+        "score": 42.66666666666666
+      },
+      {
+        "column": "recommendationservice_latency-client-50",
+        "score": 40.58441558441564
+      },
+      {
+        "column": "productcatalogservice_latency-client-50",
+        "score": 25.775619966087334
+      },
+      {
+        "column": "checkoutservice_error",
+        "score": 14.666666666666664
+      },
+      {
+        "column": "checkoutservice_error-client",
+        "score": 14.666666666666664
+      },
+      {
+        "column": "paymentservice_latency-client-99",
+        "score": 4.95
+      },
+      {
+        "column": "emailservice_latency-client-99",
+        "score": 4.95
+      },
+      {
+        "column": "checkoutservice_latency-client-99",
+        "score": 4.866666666666666
+      },
+      {
+        "column": "checkoutservice_latency-99",
+        "score": 4.799999999999998
+      },
+      {
+        "column": "checkoutservice_latency-90",
+        "score": 3.0
+      },
+      {
+        "column": "productcatalogservice_latency-client-99",
+        "score": 2.7159945951674445
+      },
+      {
+        "column": "paymentservice_latency-client-50",
+        "score": 2.5
+      },
+      {
+        "column": "emailservice_latency-client-50",
+        "score": 2.5
+      },
+      {
+        "column": "loadgenerator_mem",
+        "score": 1.2999999999999972
+      },
+      {
+        "column": "checkoutservice_latency-client-50",
+        "score": 0.9375
+      },
+      {
+        "column": "recommendationservice_latency-client-99",
+        "score": 0.8116883116883855
+      },
+      {
+        "column": "cartservice_mem",
+        "score": 0.7000000000000028
+      },
+      {
+        "column": "checkoutservice_latency-50",
+        "score": 0.625
+      },
+      {
+        "column": "paymentservice_mem",
+        "score": 0.6000000000000014
+      },
+      {
+        "column": "checkoutservice_mem",
+        "score": 0.39999999999999947
+      },
+      {
+        "column": "currencyservice_mem",
+        "score": 0.3999999999999986
+      },
+      {
+        "column": "productcatalogservice_mem",
+        "score": 0.2999999999999998
+      },
+      {
+        "column": "adservice_mem",
+        "score": 0.29999999999999716
+      },
+      {
+        "column": "recommendationservice_mem",
+        "score": 0.20000000000000284
+      },
+      {
+        "column": "shippingservice_mem",
+        "score": 0.20000000000000018
+      },
+      {
+        "column": "redis-cart_mem",
+        "score": 0.20000000000000018
+      },
+      {
+        "column": "frontend_mem",
+        "score": 0.1999999999999993
+      },
+      {
+        "column": "currencyservice_latency-client-50",
+        "score": 0.19396551724137945
+      },
+      {
+        "column": "recommendationservice_cpu",
+        "score": 0.003920620335247926
+      },
+      {
+        "column": "loadgenerator_cpu",
+        "score": 0.003576957486812778
+      },
+      {
+        "column": "redis-cart_cpu",
+        "score": 0.0031390403405183367
+      },
+      {
+        "column": "checkoutservice_cpu",
+        "score": 0.0005858439154984847
+      },
+      {
+        "column": "paymentservice_cpu",
+        "score": 0.0004503104414302307
+      },
+      {
+        "column": "emailservice_cpu",
+        "score": 0.00044536791185453145
+      },
+      {
+        "column": "shippingservice_cpu",
+        "score": 0.000371990452475374
+      },
+      {
+        "column": "currencyservice_latency-90",
+        "score": 8.881784197001252e-16
+      },
+      {
+        "column": "paymentservice_latency-90",
+        "score": 8.881784197001252e-16
+      },
+      {
+        "column": "cartservice_latency-90",
+        "score": 8.881784197001252e-16
+      },
+      {
+        "column": "shippingservice_latency-90",
+        "score": 8.881784197001252e-16
+      },
+      {
+        "column": "shippingservice_latency-99",
+        "score": 8.881784197001252e-16
+      },
+      {
+        "column": "productcatalogservice_latency-99",
+        "score": 0.0
+      },
+      {
+        "column": "productcatalogservice_restarts",
+        "score": 0.0
+      },
+      {
+        "column": "currencyservice_latency-99",
+        "score": 0.0
+      },
+      {
+        "column": "paymentservice_latency-99",
+        "score": 0.0
+      },
+      {
+        "column": "emailservice_mem",
+        "score": 0.0
+      },
+      {
+        "column": "emailservice_latency-99",
+        "score": 0.0
+      },
+      {
+        "column": "cartservice_latency-99",
+        "score": 0.0
+      },
+      {
+        "column": "adservice_latency-99",
+        "score": 0.0
+      },
+      {
+        "column": "adservice_cpu",
+        "score": -0.0003231882365440015
+      },
+      {
+        "column": "productcatalogservice_cpu",
+        "score": -0.0007448486929026782
+      },
+      {
+        "column": "currencyservice_cpu",
+        "score": -0.0007882222501934023
+      },
+      {
+        "column": "cartservice_cpu",
+        "score": -0.0011938830499524846
+      },
+      {
+        "column": "frontend_cpu",
+        "score": -0.0037439994678240274
+      },
+      {
+        "column": "recommendationservice_latency-99",
+        "score": -1.8318181818183348
+      },
+      {
+        "column": "frontend_latency-50",
+        "score": -3.5988136574074074
+      },
+      {
+        "column": "recommendationservice_latency-90",
+        "score": -18.31818181818187
+      },
+      {
+        "column": "recommendationservice_latency-50",
+        "score": -151.78571428571428
+      },
+      {
+        "column": "frontend_latency-99",
+        "score": -296.4285714285561
+      },
+      {
+        "column": "frontend_latency-90",
+        "score": -509.1032608695641
+      }
+    ],
+    "column_ranks_baro": []
+  },
+  "fault_events": [
+    {
+      "t": "2026-10-04T14:35:01.278965+00:00",
+      "kind": "error",
+      "error": "MaxRetryError: HTTPSConnectionPool(host='13.50.75.129', port=6443): Max retries exceeded with url: /api/v1/namespaces/boutique/pods?labelSelector=app%3Dproductcatalogservice (Caused by NewConnectionError(\"HTTPSConnection(host='13.50.75.129', port=6443): Failed to establish a new connection: [Errno 51] Network is unreachable\"))"
+    },
+    {
+      "t": "2026-10-04T14:35:06.288235+00:00",
+      "kind": "error",
+      "error": "MaxRetryError: HTTPSConnectionPool(host='13.50.75.129', port=6443): Max retries exceeded with url: /api/v1/namespaces/boutique/pods?labelSelector=app%3Dproductcatalogservice (Caused by NewConnectionError(\"HTTPSConnection(host='13.50.75.129', port=6443): Failed to establish a new connection: [Errno 51] Network is unreachable\"))"
+    },
+    {
+      "t": "2026-10-04T14:51:26.027959+00:00",
+      "kind": "error",
+      "error": "MaxRetryError: HTTPSConnectionPool(host='13.50.75.129', port=6443): Max retries exceeded with url: /api/v1/namespaces/boutique/pods?labelSelector=app%3Dproductcatalogservice (Caused by NewConnectionError(\"HTTPSConnection(host='13.50.75.129', port=6443): Failed to establish a new connection: [Errno 51] Network is unreachable\"))"
+    },
+    {
+      "t": "2026-10-04T15:08:02.697851+00:00",
+      "kind": "error",
+      "error": "MaxRetryError: HTTPSConnectionPool(host='13.50.75.129', port=6443): Max retries exceeded with url: /api/v1/namespaces/boutique/pods?labelSelector=app%3Dproductcatalogservice (Caused by NewConnectionError(\"HTTPSConnection(host='13.50.75.129', port=6443): Failed to establish a new connection: [Errno 51] Network is unreachable\"))"
+    },
+    {
+      "t": "2026-10-04T15:24:23.360304+00:00",
+      "kind": "error",
+      "error": "MaxRetryError: HTTPSConnectionPool(host='13.50.75.129', port=6443): Max retries exceeded with url: /api/v1/namespaces/boutique/pods?labelSelector=app%3Dproductcatalogservice (Caused by NewConnectionError(\"HTTPSConnection(host='13.50.75.129', port=6443): Failed to establish a new connection: [Errno 51] Network is unreachable\"))"
+    },
+    {
+      "t": "2026-10-04T15:24:28.368568+00:00",
+      "kind": "error",
+      "error": "MaxRetryError: HTTPSConnectionPool(host='13.50.75.129', port=6443): Max retries exceeded with url: /api/v1/namespaces/boutique/pods?labelSelector=app%3Dproductcatalogservice (Caused by NewConnectionError(\"HTTPSConnection(host='13.50.75.129', port=6443): Failed to establish a new connection: [Errno 51] Network is unreachable\"))"
+    },
+    {
+      "t": "2026-10-04T15:34:10.800773+00:00",
+      "kind": "error",
+      "error": "MaxRetryError: HTTPSConnectionPool(host='13.50.75.129', port=6443): Max retries exceeded with url: /api/v1/namespaces/boutique/pods?labelSelector=app%3Dproductcatalogservice (Caused by NewConnectionError(\"HTTPSConnection(host='13.50.75.129', port=6443): Failed to establish a new connection: [Errno 51] Network is unreachable\"))"
+    }
+  ],
+  "agent": null,
+  "policy_checks": [],
+  "actions": [],
+  "slo_checks": [],
+  "rollbacks": [],
+  "outcome": {
+    "status": "completed",
+    "recovered": null,
+    "t_recovered": null,
+    "escalated": false,
+    "reason": null
+  },
+  "cleanup": {
+    "t_start": "2026-10-04T15:37:16.531305Z",
+    "t_end": "2026-10-04T15:46:59.749597Z",
+    "healthy_after_s": null,
+    "notes": [
+      "stand did not return to baseline within the health timeout"
+    ]
+  },
+  "notes": [
+    "rerank: ranking recomputed with features-v3 from 20261004T134745Z-net_delay-productcatalogservice-a-01"
+  ]
+}

@@ -1,0 +1,255 @@
+# Four service identities with least privilege (ARCHITECTURE.md §9).
+# All ServiceAccounts live in ns rcagent; Roles are scoped to ns boutique (the stand), except
+# the viewer ClusterRole for nodes. Token Secrets give long-lived kubeconfigs for the compose stack.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: rcagent
+---
+# ---------------------------------------------------------------- viewer (Django web)
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: viewer
+  namespace: rcagent
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: viewer-token
+  namespace: rcagent
+  annotations:
+    kubernetes.io/service-account.name: viewer
+type: kubernetes.io/service-account-token
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: rcagent-viewer
+rules:
+  - apiGroups: [""]
+    resources: ["nodes", "namespaces"]
+    verbs: ["get", "list"]
+  - apiGroups: ["metrics.k8s.io"]
+    resources: ["nodes", "pods"]
+    verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: rcagent-viewer
+subjects:
+  - kind: ServiceAccount
+    name: viewer
+    namespace: rcagent
+roleRef:
+  kind: ClusterRole
+  name: rcagent-viewer
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: rcagent-viewer
+  namespace: boutique
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "services", "events"]
+    verbs: ["get", "list"]
+  - apiGroups: ["apps"]
+    resources: ["deployments", "replicasets"]
+    verbs: ["get", "list"]
+  - apiGroups: ["chaos-mesh.org"]
+    resources: ["*"]
+    verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: rcagent-viewer
+  namespace: boutique
+subjects:
+  - kind: ServiceAccount
+    name: viewer
+    namespace: rcagent
+roleRef:
+  kind: Role
+  name: rcagent-viewer
+  apiGroup: rbac.authorization.k8s.io
+---
+# ---------------------------------------------------------------- brain-ro (LLM agent: read-only tools)
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: brain-ro
+  namespace: rcagent
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: brain-ro-token
+  namespace: rcagent
+  annotations:
+    kubernetes.io/service-account.name: brain-ro
+type: kubernetes.io/service-account-token
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: rcagent-brain-ro
+  namespace: boutique
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "services", "events", "configmaps"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: [""]
+    resources: ["pods/log"]
+    verbs: ["get"]
+  - apiGroups: ["apps"]
+    resources: ["deployments", "replicasets"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: rcagent-brain-ro
+  namespace: boutique
+subjects:
+  - kind: ServiceAccount
+    name: brain-ro
+    namespace: rcagent
+roleRef:
+  kind: Role
+  name: rcagent-brain-ro
+  apiGroup: rbac.authorization.k8s.io
+---
+# ---------------------------------------------------------------- actuator-rw (the only writer)
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: actuator-rw
+  namespace: rcagent
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: actuator-rw-token
+  namespace: rcagent
+  annotations:
+    kubernetes.io/service-account.name: actuator-rw
+type: kubernetes.io/service-account-token
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: rcagent-actuator-rw
+  namespace: boutique
+rules:
+  # restart_pod: delete pods of the target Deployment. Pods have generated names, so `delete` cannot
+  # be restricted by resourceNames; the actuator itself refuses targets outside ACTIONABLE.
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list", "watch", "delete"]
+  # Reads of any Deployment (list/watch cannot be restricted by name).
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["get", "list", "watch"]
+  # rollback/scale/restart: patch only the application's Deployments (rcagent_core.catalog.ACTIONABLE)
+  # plus frontend-proxy (traffic_limit rollout-restarts it). Never loadgenerator. The actuator only
+  # PATCHes (strategic-merge / JSON patch), so `update` (PUT) is not granted.
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    resourceNames:
+      - adservice
+      - cartservice
+      - checkoutservice
+      - currencyservice
+      - emailservice
+      - frontend
+      - frontend-proxy
+      - paymentservice
+      - productcatalogservice
+      - recommendationservice
+      - redis-cart
+      - shippingservice
+    verbs: ["patch"]
+  - apiGroups: ["apps"]
+    resources: ["replicasets"]
+    verbs: ["get", "list", "watch"]
+  # traffic_limit: only the frontend-proxy ConfigMap
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    resourceNames: ["frontend-proxy-config"]
+    verbs: ["get", "patch", "update"]
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    verbs: ["list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: rcagent-actuator-rw
+  namespace: boutique
+subjects:
+  - kind: ServiceAccount
+    name: actuator-rw
+    namespace: rcagent
+roleRef:
+  kind: Role
+  name: rcagent-actuator-rw
+  apiGroup: rbac.authorization.k8s.io
+---
+# ---------------------------------------------------------------- runner-rw (fault injection + experiment control)
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: runner-rw
+  namespace: rcagent
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: runner-rw-token
+  namespace: rcagent
+  annotations:
+    kubernetes.io/service-account.name: runner-rw
+type: kubernetes.io/service-account-token
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: rcagent-runner-rw
+  namespace: boutique
+rules:
+  - apiGroups: ["chaos-mesh.org"]
+    resources: ["stresschaos", "networkchaos", "podchaos"]
+    verbs: ["get", "list", "watch", "create", "delete", "patch"]
+  - apiGroups: ["apps"]
+    resources: ["deployments", "replicasets"]
+    verbs: ["get", "list", "watch", "patch", "update"]
+  - apiGroups: [""]
+    resources: ["pods", "events"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    resourceNames: ["frontend-proxy-config"]
+    verbs: ["get", "patch", "update"]
+  # cluster run lease (runner lease.py): read + optimistic replace of the one ConfigMap below
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    resourceNames: ["rcagent-run-lease"]
+    verbs: ["get", "update"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: rcagent-runner-rw
+  namespace: boutique
+subjects:
+  - kind: ServiceAccount
+    name: runner-rw
+    namespace: rcagent
+roleRef:
+  kind: Role
+  name: rcagent-runner-rw
+  apiGroup: rbac.authorization.k8s.io

@@ -1,0 +1,6 @@
+# Copy to terraform.tfvars (git-ignored) and adjust.
+allowed_cidrs       = ["0.0.0.0/0"]  # operator ISP rotates IPs; see ADR-010
+instance_type       = "m7i-flex.large"
+root_volume_gb      = 40
+ssh_public_key_path = "~/.ssh/kpi-thesis.pub"
+k3s_version         = "v1.37.1+k3s1"

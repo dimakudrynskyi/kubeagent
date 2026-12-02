@@ -1,0 +1,73 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-proxy
+  namespace: boutique
+  labels:
+    app: frontend-proxy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: frontend-proxy
+  template:
+    metadata:
+      labels:
+        app: frontend-proxy
+    spec:
+      nodeSelector:
+        role: workload
+      containers:
+        - name: envoy
+          image: envoyproxy/envoy:v1.39.1
+          # Substitute the rate limit from the ConfigMap key into the static config at start.
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              sed "s/\${RATE_LIMIT_RPS}/${RATE_LIMIT_RPS}/g" /etc/envoy-template/envoy.yaml > /tmp/envoy.yaml &&
+              exec envoy -c /tmp/envoy.yaml --log-level warn
+          env:
+            - name: RATE_LIMIT_RPS
+              valueFrom:
+                configMapKeyRef:
+                  name: frontend-proxy-config
+                  key: rate_limit_rps
+          ports:
+            - name: http
+              containerPort: 8080
+            - name: admin  # Envoy admin/stats, scraped by PodMonitor frontend-proxy; not in any Service
+              containerPort: 9901
+          volumeMounts:
+            - name: config
+              mountPath: /etc/envoy-template
+          # TCP, not HTTP: an HTTP probe on 8080 passes through the local rate limiter, so under
+          # traffic_limit the probe itself got 429, the pod flapped NotReady and Traefik answered 503
+          # for ALL users (verified 2026-10-06, results/raw/stand/actions-verify-20261006T141759Z.json).
+          # The proxy's readiness must not depend on the limiter nor on frontend's health.
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { memory: 256Mi }
+      volumes:
+        - name: config
+          configMap:
+            name: frontend-proxy-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-proxy
+  namespace: boutique
+  labels:
+    app: frontend-proxy
+spec:
+  selector:
+    app: frontend-proxy
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080

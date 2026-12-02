@@ -1,0 +1,916 @@
+{
+  "t": "2026-10-12T12:00:00+00:00",
+  "source": "fixture",
+  "note": "synthetic data for UI development; not a measurement",
+  "namespaces": [
+    "boutique",
+    "chaos-mesh",
+    "kube-system",
+    "monitoring"
+  ],
+  "nodes": [
+    {
+      "name": "kpi-k3s-server",
+      "role": "control",
+      "ready": true,
+      "kubelet": "v1.37.1",
+      "conditions": {
+        "Ready": "True",
+        "MemoryPressure": "False",
+        "DiskPressure": "False",
+        "PIDPressure": "False"
+      },
+      "capacity": {
+        "cpu_m": 2000,
+        "mem_b": 8589934592
+      },
+      "allocatable": {
+        "cpu_m": 1900,
+        "mem_b": 8053063680
+      },
+      "usage": {
+        "cpu_m": 110,
+        "mem_b": 3543348019
+      }
+    },
+    {
+      "name": "kpi-k3s-worker",
+      "role": "workload",
+      "ready": true,
+      "kubelet": "v1.37.1",
+      "conditions": {
+        "Ready": "True",
+        "MemoryPressure": "False",
+        "DiskPressure": "False",
+        "PIDPressure": "False"
+      },
+      "capacity": {
+        "cpu_m": 2000,
+        "mem_b": 8589934592
+      },
+      "allocatable": {
+        "cpu_m": 1900,
+        "mem_b": 8053063680
+      },
+      "usage": {
+        "cpu_m": 573,
+        "mem_b": 1073741824
+      }
+    }
+  ],
+  "pods": [
+    {
+      "namespace": "boutique",
+      "name": "frontend-aji0y6dpbh-sahxt",
+      "owner": {
+        "kind": "ReplicaSet",
+        "name": "frontend-aji0y6dpbh"
+      },
+      "node": "kpi-k3s-worker",
+      "phase": "Running",
+      "ready": "1/1",
+      "restarts": 0,
+      "age_s": 187096,
+      "requests": {
+        "cpu_m": 150,
+        "mem_b": 134217728
+      },
+      "limits": {
+        "cpu_m": 300,
+        "mem_b": 268435456
+      },
+      "usage": {
+        "cpu_m": 23,
+        "mem_b": 122471794
+      },
+      "containers": [
+        {
+          "name": "server",
+          "state": "running",
+          "reason": null,
+          "last_termination": null
+        }
+      ]
+    },
+    {
+      "namespace": "boutique",
+      "name": "checkoutservice-a3zmf8mdd4-v30t9",
+      "owner": {
+        "kind": "ReplicaSet",
+        "name": "checkoutservice-a3zmf8mdd4"
+      },
+      "node": "kpi-k3s-worker",
+      "phase": "Running",
+      "ready": "1/1",
+      "restarts": 4,
+      "age_s": 217697,
+      "requests": {
+        "cpu_m": 100,
+        "mem_b": 67108864
+      },
+      "limits": {
+        "cpu_m": 200,
+        "mem_b": 134217728
+      },
+      "usage": {
+        "cpu_m": 22,
+        "mem_b": 59487205
+      },
+      "containers": [
+        {
+          "name": "server",
+          "state": "running",
+          "reason": null,
+          "last_termination": {
+            "reason": "OOMKilled",
+            "exit_code": 137,
+            "t": "2026-10-12T11:51:00+00:00"
+          }
+        }
+      ]
+    },
+    {
+      "namespace": "boutique",
+      "name": "productcatalogservice-w5uzbikcid-kwnnh",
+      "owner": {
+        "kind": "ReplicaSet",
+        "name": "productcatalogservice-w5uzbikcid"
+      },
+      "node": "kpi-k3s-worker",
+      "phase": "Running",
+      "ready": "1/1",
+      "restarts": 0,
+      "age_s": 221292,
+      "requests": {
+        "cpu_m": 100,
+        "mem_b": 67108864
+      },
+      "limits": {
+        "cpu_m": 200,
+        "mem_b": 134217728
+      },
+      "usage": {
+        "cpu_m": 17,
+        "mem_b": 77554909
+      },
+      "containers": [
+        {
+          "name": "server",
+          "state": "running",
+          "reason": null,
+          "last_termination": null
+        }
+      ]
+    },
+    {
+      "namespace": "boutique",
+      "name": "currencyservice-vg0fn9xuy4-1iblj",
+      "owner": {
+        "kind": "ReplicaSet",
+        "name": "currencyservice-vg0fn9xuy4"
+      },
+      "node": "kpi-k3s-worker",
+      "phase": "Running",
+      "ready": "1/1",
+      "restarts": 0,
+      "age_s": 188646,
+      "requests": {
+        "cpu_m": 100,
+        "mem_b": 67108864
+      },
+      "limits": {
+        "cpu_m": 200,
+        "mem_b": 134217728
+      },
+      "usage": {
+        "cpu_m": 15,
+        "mem_b": 77848751
+      },
+      "containers": [
+        {
+          "name": "server",
+          "state": "running",
+          "reason": null,
+          "last_termination": null
+        }
+      ]
+    },
+    {
+      "namespace": "boutique",
+      "name": "paymentservice-lxo6qjiujv-6oh9s",
+      "owner": {
+        "kind": "ReplicaSet",
+        "name": "paymentservice-lxo6qjiujv"
+      },
+      "node": "kpi-k3s-worker",
+      "phase": "Running",
+      "ready": "1/1",
+      "restarts": 0,
+      "age_s": 229746,
+      "requests": {
+        "cpu_m": 100,
+        "mem_b": 67108864
+      },
+      "limits": {
+        "cpu_m": 200,
+        "mem_b": 134217728
+      },
+      "usage": {
+        "cpu_m": 10,
+        "mem_b": 35767780
+      },
+      "containers": [
+        {
+          "name": "server",
+          "state": "running",
+          "reason": null,
+          "last_termination": null
+        }
+      ]
+    },
+    {
+      "namespace": "boutique",
+      "name": "emailservice-w2pcn9t84a-zytjx",
+      "owner": {
+        "kind": "ReplicaSet",
+        "name": "emailservice-w2pcn9t84a"
+      },
+      "node": "kpi-k3s-worker",
+      "phase": "Running",
+      "ready": "1/1",
+      "restarts": 0,
+      "age_s": 91736,
+      "requests": {
+        "cpu_m": 100,
+        "mem_b": 67108864
+      },
+      "limits": {
+        "cpu_m": 200,
+        "mem_b": 134217728
+      },
+      "usage": {
+        "cpu_m": 10,
+        "mem_b": 53978053
+      },
+      "containers": [
+        {
+          "name": "server",
+          "state": "running",
+          "reason": null,
+          "last_termination": null
+        }
+      ]
+    },
+    {
+      "namespace": "boutique",
+      "name": "recommendationservice-85jsg65kxv-f1t2t",
+      "owner": {
+        "kind": "ReplicaSet",
+        "name": "recommendationservice-85jsg65kxv"
+      },
+      "node": "kpi-k3s-worker",
+      "phase": "Running",
+      "ready": "1/1",
+      "restarts": 0,
+      "age_s": 153670,
+      "requests": {
+        "cpu_m": 100,
+        "mem_b": 67108864
+      },
+      "limits": {
+        "cpu_m": 200,
+        "mem_b": 134217728
+      },
+      "usage": {
+        "cpu_m": 6,
+        "mem_b": 48782053
+      },
+      "containers": [
+        {
+          "name": "server",
+          "state": "running",
+          "reason": null,
+          "last_termination": null
+        }
+      ]
+    },
+    {
+      "namespace": "boutique",
+      "name": "recommendationservice-a753lc58dr-c11er",
+      "owner": {
+        "kind": "ReplicaSet",
+        "name": "recommendationservice-a753lc58dr"
+      },
+      "node": "kpi-k3s-worker",
+      "phase": "Pending",
+      "ready": "0/1",
+      "restarts": 0,
+      "age_s": 72,
+      "requests": {
+        "cpu_m": 100,
+        "mem_b": 67108864
+      },
+      "limits": {
+        "cpu_m": 200,
+        "mem_b": 134217728
+      },
+      "usage": null,
+      "containers": [
+        {
+          "name": "server",
+          "state": "waiting",
+          "reason": "ContainerCreating",
+          "last_termination": null
+        }
+      ]
+    },
+    {
+      "namespace": "boutique",
+      "name": "cartservice-pht0hl9xps-eimvi",
+      "owner": {
+        "kind": "ReplicaSet",
+        "name": "cartservice-pht0hl9xps"
+      },
+      "node": "kpi-k3s-worker",
+      "phase": "Running",
+      "ready": "1/1",
+      "restarts": 0,
+      "age_s": 229037,
+      "requests": {
+        "cpu_m": 150,
+        "mem_b": 67108864
+      },
+      "limits": {
+        "cpu_m": 300,
+        "mem_b": 134217728
+      },
+      "usage": {
+        "cpu_m": 288,
+        "mem_b": 43899408
+      },
+      "containers": [
+        {
+          "name": "server",
+          "state": "running",
+          "reason": null,
+          "last_termination": null
+        }
+      ]
+    },
+    {
+      "namespace": "boutique",
+      "name": "shippingservice-wi64ciyhe7-ur23g",
+      "owner": {
+        "kind": "ReplicaSet",
+        "name": "shippingservice-wi64ciyhe7"
+      },
+      "node": "kpi-k3s-worker",
+      "phase": "Running",
+      "ready": "1/1",
+      "restarts": 0,
+      "age_s": 84778,
+      "requests": {
+        "cpu_m": 100,
+        "mem_b": 67108864
+      },
+      "limits": {
+        "cpu_m": 200,
+        "mem_b": 134217728
+      },
+      "usage": {
+        "cpu_m": 10,
+        "mem_b": 53803580
+      },
+      "containers": [
+        {
+          "name": "server",
+          "state": "running",
+          "reason": null,
+          "last_termination": null
+        }
+      ]
+    },
+    {
+      "namespace": "boutique",
+      "name": "adservice-q0y9dom5ig-qpki7",
+      "owner": {
+        "kind": "ReplicaSet",
+        "name": "adservice-q0y9dom5ig"
+      },
+      "node": "kpi-k3s-worker",
+      "phase": "Running",
+      "ready": "1/1",
+      "restarts": 0,
+      "age_s": 148244,
+      "requests": {
+        "cpu_m": 150,
+        "mem_b": 157286400
+      },
+      "limits": {
+        "cpu_m": 300,
+        "mem_b": 314572800
+      },
+      "usage": {
+        "cpu_m": 38,
+        "mem_b": 173478149
+      },
+      "containers": [
+        {
+          "name": "server",
+          "state": "running",
+          "reason": null,
+          "last_termination": null
+        }
+      ]
+    },
+    {
+      "namespace": "boutique",
+      "name": "redis-cart-b94874frho-cn9j2",
+      "owner": {
+        "kind": "ReplicaSet",
+        "name": "redis-cart-b94874frho"
+      },
+      "node": "kpi-k3s-worker",
+      "phase": "Running",
+      "ready": "1/1",
+      "restarts": 0,
+      "age_s": 171058,
+      "requests": {
+        "cpu_m": 62,
+        "mem_b": 134217728
+      },
+      "limits": {
+        "cpu_m": 125,
+        "mem_b": 268435456
+      },
+      "usage": {
+        "cpu_m": 16,
+        "mem_b": 106851436
+      },
+      "containers": [
+        {
+          "name": "server",
+          "state": "running",
+          "reason": null,
+          "last_termination": null
+        }
+      ]
+    },
+    {
+      "namespace": "boutique",
+      "name": "loadgenerator-9uzfk8ut0c-vs4f8",
+      "owner": {
+        "kind": "ReplicaSet",
+        "name": "loadgenerator-9uzfk8ut0c"
+      },
+      "node": "kpi-k3s-worker",
+      "phase": "Running",
+      "ready": "1/1",
+      "restarts": 0,
+      "age_s": 244317,
+      "requests": {
+        "cpu_m": 250,
+        "mem_b": 268435456
+      },
+      "limits": {
+        "cpu_m": 500,
+        "mem_b": 536870912
+      },
+      "usage": {
+        "cpu_m": 23,
+        "mem_b": 169135133
+      },
+      "containers": [
+        {
+          "name": "server",
+          "state": "running",
+          "reason": null,
+          "last_termination": null
+        }
+      ]
+    },
+    {
+      "namespace": "boutique",
+      "name": "frontend-proxy-yie6ivwpvs-7hzio",
+      "owner": {
+        "kind": "ReplicaSet",
+        "name": "frontend-proxy-yie6ivwpvs"
+      },
+      "node": "kpi-k3s-worker",
+      "phase": "Running",
+      "ready": "1/1",
+      "restarts": 0,
+      "age_s": 179106,
+      "requests": {
+        "cpu_m": 100,
+        "mem_b": 67108864
+      },
+      "limits": {
+        "cpu_m": 200,
+        "mem_b": 134217728
+      },
+      "usage": {
+        "cpu_m": 35,
+        "mem_b": 47647156
+      },
+      "containers": [
+        {
+          "name": "server",
+          "state": "running",
+          "reason": null,
+          "last_termination": null
+        }
+      ]
+    }
+  ],
+  "workloads": [
+    {
+      "namespace": "boutique",
+      "name": "frontend",
+      "kind": "Deployment",
+      "desired": 1,
+      "ready": 1,
+      "available": 1,
+      "updated": 1,
+      "image": "ghcr.io/example/frontend:v0.10.7",
+      "revision": "1",
+      "conditions": [
+        {
+          "type": "Available",
+          "status": "True",
+          "reason": "MinimumReplicasAvailable"
+        }
+      ],
+      "age_s": 187096
+    },
+    {
+      "namespace": "boutique",
+      "name": "checkoutservice",
+      "kind": "Deployment",
+      "desired": 1,
+      "ready": 1,
+      "available": 1,
+      "updated": 1,
+      "image": "ghcr.io/example/checkoutservice:v0.10.7",
+      "revision": "1",
+      "conditions": [
+        {
+          "type": "Available",
+          "status": "True",
+          "reason": "MinimumReplicasAvailable"
+        }
+      ],
+      "age_s": 217697
+    },
+    {
+      "namespace": "boutique",
+      "name": "productcatalogservice",
+      "kind": "Deployment",
+      "desired": 1,
+      "ready": 1,
+      "available": 1,
+      "updated": 1,
+      "image": "ghcr.io/example/productcatalogservice:v0.10.7",
+      "revision": "1",
+      "conditions": [
+        {
+          "type": "Available",
+          "status": "True",
+          "reason": "MinimumReplicasAvailable"
+        }
+      ],
+      "age_s": 221292
+    },
+    {
+      "namespace": "boutique",
+      "name": "currencyservice",
+      "kind": "Deployment",
+      "desired": 1,
+      "ready": 1,
+      "available": 1,
+      "updated": 1,
+      "image": "ghcr.io/example/currencyservice:v0.10.7",
+      "revision": "1",
+      "conditions": [
+        {
+          "type": "Available",
+          "status": "True",
+          "reason": "MinimumReplicasAvailable"
+        }
+      ],
+      "age_s": 188646
+    },
+    {
+      "namespace": "boutique",
+      "name": "paymentservice",
+      "kind": "Deployment",
+      "desired": 1,
+      "ready": 1,
+      "available": 1,
+      "updated": 1,
+      "image": "ghcr.io/example/paymentservice:v0.10.7",
+      "revision": "1",
+      "conditions": [
+        {
+          "type": "Available",
+          "status": "True",
+          "reason": "MinimumReplicasAvailable"
+        }
+      ],
+      "age_s": 229746
+    },
+    {
+      "namespace": "boutique",
+      "name": "emailservice",
+      "kind": "Deployment",
+      "desired": 1,
+      "ready": 1,
+      "available": 1,
+      "updated": 1,
+      "image": "ghcr.io/example/emailservice:v0.10.7",
+      "revision": "1",
+      "conditions": [
+        {
+          "type": "Available",
+          "status": "True",
+          "reason": "MinimumReplicasAvailable"
+        }
+      ],
+      "age_s": 91736
+    },
+    {
+      "namespace": "boutique",
+      "name": "recommendationservice",
+      "kind": "Deployment",
+      "desired": 2,
+      "ready": 1,
+      "available": 1,
+      "updated": 1,
+      "image": "ghcr.io/example/recommendationservice:v0.10.7",
+      "revision": "3",
+      "conditions": [
+        {
+          "type": "Available",
+          "status": "True",
+          "reason": "MinimumReplicasAvailable"
+        }
+      ],
+      "age_s": 153670
+    },
+    {
+      "namespace": "boutique",
+      "name": "cartservice",
+      "kind": "Deployment",
+      "desired": 1,
+      "ready": 1,
+      "available": 1,
+      "updated": 1,
+      "image": "ghcr.io/example/cartservice:v0.10.7",
+      "revision": "1",
+      "conditions": [
+        {
+          "type": "Available",
+          "status": "True",
+          "reason": "MinimumReplicasAvailable"
+        }
+      ],
+      "age_s": 229037
+    },
+    {
+      "namespace": "boutique",
+      "name": "shippingservice",
+      "kind": "Deployment",
+      "desired": 1,
+      "ready": 1,
+      "available": 1,
+      "updated": 1,
+      "image": "ghcr.io/example/shippingservice:v0.10.7",
+      "revision": "1",
+      "conditions": [
+        {
+          "type": "Available",
+          "status": "True",
+          "reason": "MinimumReplicasAvailable"
+        }
+      ],
+      "age_s": 84778
+    },
+    {
+      "namespace": "boutique",
+      "name": "adservice",
+      "kind": "Deployment",
+      "desired": 1,
+      "ready": 1,
+      "available": 1,
+      "updated": 1,
+      "image": "ghcr.io/example/adservice:v0.10.7",
+      "revision": "1",
+      "conditions": [
+        {
+          "type": "Available",
+          "status": "True",
+          "reason": "MinimumReplicasAvailable"
+        }
+      ],
+      "age_s": 148244
+    },
+    {
+      "namespace": "boutique",
+      "name": "redis-cart",
+      "kind": "Deployment",
+      "desired": 1,
+      "ready": 1,
+      "available": 1,
+      "updated": 1,
+      "image": "ghcr.io/example/redis-cart:v0.10.7",
+      "revision": "1",
+      "conditions": [
+        {
+          "type": "Available",
+          "status": "True",
+          "reason": "MinimumReplicasAvailable"
+        }
+      ],
+      "age_s": 171058
+    },
+    {
+      "namespace": "boutique",
+      "name": "loadgenerator",
+      "kind": "Deployment",
+      "desired": 1,
+      "ready": 1,
+      "available": 1,
+      "updated": 1,
+      "image": "ghcr.io/example/loadgenerator:v0.10.7",
+      "revision": "1",
+      "conditions": [
+        {
+          "type": "Available",
+          "status": "True",
+          "reason": "MinimumReplicasAvailable"
+        }
+      ],
+      "age_s": 244317
+    },
+    {
+      "namespace": "boutique",
+      "name": "frontend-proxy",
+      "kind": "Deployment",
+      "desired": 1,
+      "ready": 1,
+      "available": 1,
+      "updated": 1,
+      "image": "ghcr.io/example/frontend-proxy:v0.10.7",
+      "revision": "1",
+      "conditions": [
+        {
+          "type": "Available",
+          "status": "True",
+          "reason": "MinimumReplicasAvailable"
+        }
+      ],
+      "age_s": 179106
+    }
+  ],
+  "events": [
+    {
+      "t": "2026-10-12T11:58:00+00:00",
+      "type": "Warning",
+      "reason": "BackOff",
+      "kind": "Pod",
+      "name": "checkoutservice-a3zmf8mdd4-v30t9",
+      "namespace": "boutique",
+      "message": "Back-off restarting failed container server",
+      "count": 1
+    },
+    {
+      "t": "2026-10-12T11:54:00+00:00",
+      "type": "Warning",
+      "reason": "Unhealthy",
+      "kind": "Pod",
+      "name": "cartservice-pht0hl9xps-eimvi",
+      "namespace": "boutique",
+      "message": "Liveness probe failed: timeout",
+      "count": 2
+    },
+    {
+      "t": "2026-10-12T11:50:00+00:00",
+      "type": "Normal",
+      "reason": "ScalingReplicaSet",
+      "kind": "Deployment",
+      "name": "recommendationservice",
+      "namespace": "boutique",
+      "message": "Scaled up replica set to 2",
+      "count": 3
+    },
+    {
+      "t": "2026-10-12T11:46:00+00:00",
+      "type": "Normal",
+      "reason": "Pulled",
+      "kind": "Pod",
+      "name": "recommendationservice-85jsg65kxv-f1t2t",
+      "namespace": "boutique",
+      "message": "Container image already present on machine",
+      "count": 4
+    },
+    {
+      "t": "2026-10-12T11:42:00+00:00",
+      "type": "Normal",
+      "reason": "Created",
+      "kind": "Pod",
+      "name": "recommendationservice-85jsg65kxv-f1t2t",
+      "namespace": "boutique",
+      "message": "Created container server",
+      "count": 1
+    },
+    {
+      "t": "2026-10-12T11:38:00+00:00",
+      "type": "Warning",
+      "reason": "OOMKilling",
+      "kind": "Node",
+      "name": "kpi-k3s-worker",
+      "namespace": "",
+      "message": "Memory cgroup out of memory: Killed process (server)",
+      "count": 2
+    },
+    {
+      "t": "2026-10-12T11:34:00+00:00",
+      "type": "Warning",
+      "reason": "BackOff",
+      "kind": "Pod",
+      "name": "checkoutservice-a3zmf8mdd4-v30t9",
+      "namespace": "boutique",
+      "message": "Back-off restarting failed container server",
+      "count": 3
+    },
+    {
+      "t": "2026-10-12T11:30:00+00:00",
+      "type": "Warning",
+      "reason": "Unhealthy",
+      "kind": "Pod",
+      "name": "cartservice-pht0hl9xps-eimvi",
+      "namespace": "boutique",
+      "message": "Liveness probe failed: timeout",
+      "count": 4
+    },
+    {
+      "t": "2026-10-12T11:26:00+00:00",
+      "type": "Normal",
+      "reason": "ScalingReplicaSet",
+      "kind": "Deployment",
+      "name": "recommendationservice",
+      "namespace": "boutique",
+      "message": "Scaled up replica set to 2",
+      "count": 1
+    },
+    {
+      "t": "2026-10-12T11:22:00+00:00",
+      "type": "Normal",
+      "reason": "Pulled",
+      "kind": "Pod",
+      "name": "recommendationservice-85jsg65kxv-f1t2t",
+      "namespace": "boutique",
+      "message": "Container image already present on machine",
+      "count": 2
+    },
+    {
+      "t": "2026-10-12T11:18:00+00:00",
+      "type": "Normal",
+      "reason": "Created",
+      "kind": "Pod",
+      "name": "recommendationservice-85jsg65kxv-f1t2t",
+      "namespace": "boutique",
+      "message": "Created container server",
+      "count": 3
+    },
+    {
+      "t": "2026-10-12T11:14:00+00:00",
+      "type": "Warning",
+      "reason": "OOMKilling",
+      "kind": "Node",
+      "name": "kpi-k3s-worker",
+      "namespace": "",
+      "message": "Memory cgroup out of memory: Killed process (server)",
+      "count": 4
+    }
+  ],
+  "chaos": [
+    {
+      "kind": "StressChaos",
+      "name": "rc-cpu-cartservice-01",
+      "namespace": "boutique",
+      "target": "cartservice",
+      "phase": "Running",
+      "started": "2026-10-12T11:54:00+00:00",
+      "duration": "10m"
+    }
+  ],
+  "metrics_status": {
+    "available": true,
+    "source": "metrics.k8s.io",
+    "sampled_at": "2026-10-12T12:00:00+00:00",
+    "pods_with_usage": 13,
+    "nodes_with_usage": 2
+  },
+  "errors": []
+}

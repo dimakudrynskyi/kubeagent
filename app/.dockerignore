@@ -1,0 +1,17 @@
+# Build context of web/ and services/*/Dockerfile is app/: keep secrets, state and bulk out of it.
+.venv
+**/.venv
+**/node_modules
+**/__pycache__
+**/*cache*
+**/.terraform
+infra/kubeconfigs
+infra/terraform
+.dev
+.runner-logs
+web/dev.sqlite3
+web/staticfiles
+ui/dist
+.env*
+**/.env*
+!.env.example

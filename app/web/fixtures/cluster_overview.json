@@ -1,0 +1,266 @@
+{
+  "t": "2026-10-12T12:00:00+00:00",
+  "source": "fixture",
+  "note": "synthetic data for UI development; not a measurement",
+  "nodes": [
+    {
+      "name": "kpi-k3s-server",
+      "role": "control",
+      "ready": true,
+      "cpu_capacity": "2",
+      "memory_capacity": "8Gi",
+      "kubelet": "v1.37.1"
+    },
+    {
+      "name": "kpi-k3s-worker",
+      "role": "workload",
+      "ready": true,
+      "cpu_capacity": "2",
+      "memory_capacity": "8Gi",
+      "kubelet": "v1.37.1"
+    }
+  ],
+  "frontend": {
+    "p99_ms": 212.4,
+    "error_rate": 0.0,
+    "rps": 5.5
+  },
+  "services": [
+    {
+      "service": "frontend",
+      "traced": true,
+      "cpu_ratio": 0.077,
+      "mem_bytes": 122471794,
+      "p50_ms": 10.9,
+      "p99_ms": 19.0,
+      "p99_ref_ms": 18.1,
+      "error_rate": 0.0,
+      "degraded": false
+    },
+    {
+      "service": "checkoutservice",
+      "traced": true,
+      "cpu_ratio": 0.11,
+      "mem_bytes": 59487205,
+      "p50_ms": 19.2,
+      "p99_ms": 33.7,
+      "p99_ref_ms": 32.1,
+      "error_rate": 0.0,
+      "degraded": false
+    },
+    {
+      "service": "productcatalogservice",
+      "traced": true,
+      "cpu_ratio": 0.085,
+      "mem_bytes": 77554909,
+      "p50_ms": 6.2,
+      "p99_ms": 10.8,
+      "p99_ref_ms": 10.3,
+      "error_rate": 0.0,
+      "degraded": false
+    },
+    {
+      "service": "currencyservice",
+      "traced": true,
+      "cpu_ratio": 0.075,
+      "mem_bytes": 77848751,
+      "p50_ms": 13.6,
+      "p99_ms": 23.8,
+      "p99_ref_ms": 22.7,
+      "error_rate": 0.0,
+      "degraded": false
+    },
+    {
+      "service": "paymentservice",
+      "traced": true,
+      "cpu_ratio": 0.05,
+      "mem_bytes": 35767780,
+      "p50_ms": 24.0,
+      "p99_ms": 41.9,
+      "p99_ref_ms": 40.0,
+      "error_rate": 0.0,
+      "degraded": false
+    },
+    {
+      "service": "emailservice",
+      "traced": true,
+      "cpu_ratio": 0.05,
+      "mem_bytes": 53978053,
+      "p50_ms": 23.9,
+      "p99_ms": 41.9,
+      "p99_ref_ms": 39.9,
+      "error_rate": 0.0,
+      "degraded": false
+    },
+    {
+      "service": "recommendationservice",
+      "traced": true,
+      "cpu_ratio": 0.03,
+      "mem_bytes": 48782053,
+      "p50_ms": 6.2,
+      "p99_ms": 10.9,
+      "p99_ref_ms": 10.3,
+      "error_rate": 0.0,
+      "degraded": false
+    },
+    {
+      "service": "cartservice",
+      "traced": false,
+      "cpu_ratio": 0.96,
+      "mem_bytes": 43899408,
+      "p50_ms": 8.9,
+      "p99_ms": 88.9,
+      "p99_ref_ms": 14.8,
+      "error_rate": 0.0,
+      "degraded": true
+    },
+    {
+      "service": "shippingservice",
+      "traced": false,
+      "cpu_ratio": 0.05,
+      "mem_bytes": 53803580,
+      "p50_ms": 9.9,
+      "p99_ms": 17.3,
+      "p99_ref_ms": 16.5,
+      "error_rate": 0.0,
+      "degraded": false
+    },
+    {
+      "service": "adservice",
+      "traced": false,
+      "cpu_ratio": 0.127,
+      "mem_bytes": 173478149,
+      "p50_ms": 22.7,
+      "p99_ms": 39.8,
+      "p99_ref_ms": 37.9,
+      "error_rate": 0.0,
+      "degraded": false
+    },
+    {
+      "service": "redis-cart",
+      "traced": false,
+      "cpu_ratio": 0.128,
+      "mem_bytes": 106851436,
+      "p50_ms": 21.7,
+      "p99_ms": 38.0,
+      "p99_ref_ms": 36.2,
+      "error_rate": 0.0,
+      "degraded": false
+    },
+    {
+      "service": "loadgenerator",
+      "traced": false,
+      "cpu_ratio": 0.046,
+      "mem_bytes": 169135133,
+      "p50_ms": 21.7,
+      "p99_ms": 37.9,
+      "p99_ref_ms": 36.1,
+      "error_rate": 0.0,
+      "degraded": false
+    }
+  ],
+  "graph": {
+    "nodes": [
+      "adservice",
+      "cartservice",
+      "checkoutservice",
+      "currencyservice",
+      "emailservice",
+      "frontend",
+      "frontend-proxy",
+      "loadgenerator",
+      "paymentservice",
+      "productcatalogservice",
+      "recommendationservice",
+      "redis-cart",
+      "shippingservice"
+    ],
+    "edges": [
+      {
+        "parent": "frontend",
+        "child": "cartservice",
+        "calls": 1200
+      },
+      {
+        "parent": "frontend",
+        "child": "productcatalogservice",
+        "calls": 3100
+      },
+      {
+        "parent": "frontend",
+        "child": "currencyservice",
+        "calls": 2900
+      },
+      {
+        "parent": "frontend",
+        "child": "recommendationservice",
+        "calls": 900
+      },
+      {
+        "parent": "frontend",
+        "child": "checkoutservice",
+        "calls": 160
+      },
+      {
+        "parent": "frontend",
+        "child": "adservice",
+        "calls": 800
+      },
+      {
+        "parent": "frontend",
+        "child": "shippingservice",
+        "calls": 300
+      },
+      {
+        "parent": "checkoutservice",
+        "child": "cartservice",
+        "calls": 160
+      },
+      {
+        "parent": "checkoutservice",
+        "child": "productcatalogservice",
+        "calls": 320
+      },
+      {
+        "parent": "checkoutservice",
+        "child": "currencyservice",
+        "calls": 480
+      },
+      {
+        "parent": "checkoutservice",
+        "child": "paymentservice",
+        "calls": 160
+      },
+      {
+        "parent": "checkoutservice",
+        "child": "emailservice",
+        "calls": 160
+      },
+      {
+        "parent": "checkoutservice",
+        "child": "shippingservice",
+        "calls": 160
+      },
+      {
+        "parent": "recommendationservice",
+        "child": "productcatalogservice",
+        "calls": 900
+      },
+      {
+        "parent": "cartservice",
+        "child": "redis-cart",
+        "calls": 1360
+      },
+      {
+        "parent": "frontend-proxy",
+        "child": "frontend",
+        "calls": 5400
+      },
+      {
+        "parent": "loadgenerator",
+        "child": "frontend-proxy",
+        "calls": 5400
+      }
+    ]
+  }
+}

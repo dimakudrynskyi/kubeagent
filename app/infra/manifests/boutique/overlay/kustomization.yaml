@@ -1,0 +1,27 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: boutique
+
+resources:
+  - namespace.yaml
+  - ../base
+
+patches:
+  # Every workload runs on the workload node so stress chaos never touches observability.
+  - path: nodeselector-patch.yaml
+    target:
+      kind: Deployment
+  # Fixed Locust load for all experiment runs (calibrated in Stage 4).
+  - path: load-patch.yaml
+    target:
+      kind: Deployment
+      name: loadgenerator
+  # OTLP tracing to our collector for the seven services that support it in v0.10.7.
+  - path: tracing/frontend.yaml
+  - path: tracing/checkoutservice.yaml
+  - path: tracing/productcatalogservice.yaml
+  - path: tracing/currencyservice.yaml
+  - path: tracing/paymentservice.yaml
+  - path: tracing/emailservice.yaml
+  - path: tracing/recommendationservice.yaml
